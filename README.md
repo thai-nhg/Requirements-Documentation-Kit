@@ -15,6 +15,16 @@ Initialize the kit into an `RDK/` folder in your project directory:
 npx requirements-documentation-kit
 ```
 
+Then use these commands in your Agent (Claude Code and Antigravity use `/rdk...`; Codex uses `$rdk...`):
+
+| Command | What It Does |
+| :--- | :--- |
+| `/rdk` | Scans the project, works out its state, and runs the pipeline from where it stands. |
+| `/rdk-status` | Read-only report: settings, current stage, document statuses, open questions, next step. |
+| `/rdk-validate` | Audits the documents without changing them and writes a validation report. |
+| `/rdk-change` | Changes existing requirements through a change request with impact analysis. |
+| `/rdk-delivery` | Builds the optional Product Backlog and/or Release Plan (Stage S6). |
+
 ---
 
 ## Overview

@@ -15,6 +15,16 @@ Cài bộ công cụ vào thư mục `RDK/` trong dự án của bạn:
 npx requirements-documentation-kit
 ```
 
+Sau đó dùng các lệnh sau trong Agent (Claude Code và Antigravity dùng `/rdk...`; Codex dùng `$rdk...`):
+
+| Lệnh | Chức Năng |
+| :--- | :--- |
+| `/rdk` | Quét dự án, xác định trạng thái và chạy pipeline từ điểm hiện tại. |
+| `/rdk-status` | Báo cáo chỉ đọc: cấu hình, stage hiện tại, trạng thái tài liệu, câu hỏi mở, bước tiếp theo. |
+| `/rdk-validate` | Kiểm tra tài liệu mà không sửa và ghi báo cáo validation. |
+| `/rdk-change` | Thay đổi requirement đã có qua change request, kèm phân tích ảnh hưởng. |
+| `/rdk-delivery` | Tạo Product Backlog và/hoặc Release Plan (tùy chọn, Stage S6). |
+
 ---
 
 ## Tổng Quan

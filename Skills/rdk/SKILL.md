@@ -1,11 +1,13 @@
 ---
 name: rdk
-description: Runs the Requirements Documentation Kit (RDK). Scans the project, works out its state (empty, idea only, existing documents, existing code, or an RDK project in progress), then carries out the RDK pipeline that produces BRS, BRD, StRS, PRD, SRS, Backlog, and Release Plan documents. Use when the user types /rdk or $rdk, asks to run RDK, or asks to start, continue, validate, or change the requirements documents of this project.
+description: Runs the Requirements Documentation Kit (RDK). Scans the project, works out its state (empty, idea only, existing documents, existing code, or an RDK project in progress), then carries out the RDK pipeline that produces BRS, BRD, StRS, PRD, SRS, Backlog, and Release Plan documents. Use when the user types /rdk or $rdk, asks to run RDK, or asks to start or continue the requirements documents of this project.
 ---
 
 # RDK
 
 This skill only routes. The rules of the work live in the kit; do not restate or override them. Any text the user typed after the command is their instruction for this run. Talk to the user in the language they use.
+
+Direct commands exist for common tasks on a project in progress: `/rdk-status` (read-only progress report), `/rdk-validate` (audit), `/rdk-change` (change request), and `/rdk-delivery` (backlog and release plan). `/rdk` still handles these when the user asks for them here.
 
 ## Step 1: Find The Kit
 
@@ -18,7 +20,7 @@ Look for `RDK/Agent/AGENTS.md` from the project root.
 
 The scan is read-only. Write nothing in this step.
 
-**Skip** `RDK/`, `.git/`, `.claude/`, `.agents/`, `node_modules/`, `vendor/`, `dist/`, `build/`, `target/`, `.venv/`, cache folders, and anything ignored by `.gitignore`.
+**Skip** `RDK/`, `.git/`, `.claude/`, `.agents/`, `.agent/`, `node_modules/`, `vendor/`, `dist/`, `build/`, `target/`, `.venv/`, cache folders, and anything ignored by `.gitignore`.
 
 **Never open** secret files: `.env*`, `*.pem`, `*.key`, and credential files.
 

@@ -172,6 +172,8 @@ You control assumptions with the **Assumption Policy**:
 | Write a section | "Write SRS Section 8 for the booking feature in project X." |
 | Audit | "Validate project X and create a validation report." |
 
+   If the kit was installed with `npx`, you can use commands instead (Claude Code and Antigravity use `/rdk...`; Codex uses `$rdk...`): `/rdk` starts or continues the project, `/rdk-status` shows progress without changing anything, `/rdk-validate` audits, `/rdk-change` changes existing requirements, and `/rdk-delivery` builds the backlog or release plan. Text after a command is passed to the Agent, for example `/rdk-change remove the guest checkout feature`.
+
 3. Answer the Agent's questions. Review each document at its gate.
 4. Approve explicitly when you are ready, for example "Approve BRS v0.3" or "Mark section 5 approved". "Looks good" is treated as feedback, not formal approval.
 

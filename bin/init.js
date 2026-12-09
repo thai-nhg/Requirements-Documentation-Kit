@@ -6,8 +6,9 @@ const path = require('path');
 const foldersToCopy = ['Agent', 'Context', 'User'];
 const sourceDir = path.join(__dirname, '..');
 const targetDir = path.join(process.cwd(), 'RDK');
-// Agent Skills folders. Between them they cover Claude Code, Cursor, Copilot, Codex, and Gemini CLI.
-const skillDirs = ['.claude/skills', '.agents/skills'];
+// One shared copy in .agents/skills (read by Codex and Antigravity); .claude/skills links to it for Claude Code.
+const sharedSkillsDir = path.join(process.cwd(), '.agents', 'skills');
+const claudeSkillsDir = path.join(process.cwd(), '.claude', 'skills');
 
 function copyRecursiveSync(src, dest) {
   const exists = fs.existsSync(src);
@@ -44,10 +45,27 @@ foldersToCopy.forEach(folder => {
   }
 });
 
-skillDirs.forEach(dir => {
-  copyRecursiveSync(path.join(sourceDir, 'Skills', 'rdk'), path.join(process.cwd(), dir, 'rdk'));
-  console.log(`Copied ${dir}/rdk/`);
+const skills = fs.readdirSync(path.join(sourceDir, 'Skills'));
+fs.mkdirSync(claudeSkillsDir, { recursive: true });
+skills.forEach(skill => {
+  const shared = path.join(sharedSkillsDir, skill);
+  const claude = path.join(claudeSkillsDir, skill);
+  copyRecursiveSync(path.join(sourceDir, 'Skills', skill), shared);
+  if (fs.existsSync(claude)) {
+    console.log(`Skipped existing skill: ${claude}`);
+    return;
+  }
+  try {
+    // 'junction' lets Windows link folders without admin rights; other systems ignore the type.
+    fs.symlinkSync(shared, claude, 'junction');
+  } catch (err) {
+    // shortcut: this copy does not follow later updates to .agents/skills; delete it and re-run init to relink.
+    copyRecursiveSync(shared, claude);
+    console.log(`Could not link ${claude} (${err.code}); copied instead.`);
+  }
 });
+console.log(`Installed skills in .agents/skills/ (Codex, Antigravity), linked from .claude/skills/ (Claude Code): ${skills.join(', ')}`);
 
 console.log('Done! Templates have been copied to the RDK/ directory.');
-console.log('Start with /rdk in your Agent. In Codex use $rdk; in Gemini CLI say "run rdk".');
+console.log('Start with /rdk in Claude Code or Antigravity, or $rdk in Codex.');
+console.log('Other commands: rdk-status, rdk-validate, rdk-change, rdk-delivery.');
