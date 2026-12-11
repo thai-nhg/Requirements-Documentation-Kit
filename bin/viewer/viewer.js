@@ -3,8 +3,9 @@
   'use strict';
 
   const $ = id => document.getElementById(id);
-  const ID_RE = /\b[A-Z]{1,4}-[A-Z]{2,5}-\d{3}\b/g;
-  const HAS_ID = /\b[A-Z]{1,4}-[A-Z]{2,5}-\d{3}\b/;
+  const { idRe, ONLY_ID, splitFrontMatter, headings, scan, tableKind } = window.RDKIds;
+  const ID_RE = idRe();
+  const HAS_ID = new RegExp(RDKIds.ID);
   const LABELS = {
     '00-Project-State.md': ['Project State', 'Where the project is'],
     'OQ-Answers.md': ['Open Questions', 'Answer sheet'],
@@ -23,60 +24,22 @@
 
   // ---------- helpers ----------
   const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  // GitHub-style heading slug, so the templates' own "Table Of Contents" links keep working.
-  const slug = s => s.toLowerCase().trim().replace(/<[^>]+>/g, '').replace(/[^\p{L}\p{N}\s_-]/gu, '').replace(/\s/g, '-');
   const label = p => LABELS[p] || [p.replace(/^.*\//, '').replace(/\.md$/i, '').replace(/[-_]/g, ' '), ''];
   const route = (file, anchor) => '#/' + encodeURIComponent(state.project) + '/' + encodeURIComponent(file) + (anchor ? '/' + encodeURIComponent(anchor) : '');
   const api = (u, as) => fetch(u, { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(r.status); return r[as](); });
 
-  function splitFrontMatter(md) {
-    const m = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/.exec(md);
-    if (!m) return { meta: {}, body: md };
-    const meta = {};
-    m[1].split(/\r?\n/).forEach(line => {
-      const kv = /^([A-Za-z_]+):\s*"?([^"#]*?)"?\s*(#.*)?$/.exec(line);
-      if (kv && kv[2]) meta[kv[1]] = kv[2];
-    });
-    return { meta, body: md.slice(m[0].length) };
-  }
-
-  // Headings in source order with the same slugs the renderer gives them (duplicates get -1, -2).
-  function headings(md) {
-    const out = [], seen = {};
-    let fence = false;
-    for (const line of md.split(/\r?\n/)) {
-      if (/^\s*(```|~~~)/.test(line)) fence = !fence;
-      if (fence) continue;
-      const h = /^(#{1,6})\s+(.+?)\s*#*\s*$/.exec(line);
-      if (!h) continue;
-      const text = h[2].replace(/[`*_]/g, '');
-      let s = slug(text);
-      if (seen[s] != null) s = s + '-' + (++seen[s]); else seen[s] = 0;
-      out.push({ level: h[1].length, text, slug: s, line });
-    }
-    return out;
-  }
-
   // ---------- requirement ID index ----------
-  // An ID is "defined" by a heading that starts with it, otherwise by the first table row whose first cell is it.
+  // Where an ID is defined: Agent/01-Core/05-Output Rules.md Section 4.1. A heading wins over a table row;
+  // an ID only listed in an index or register still links there.
   function buildIndex() {
-    const ids = {};
+    const ids = {}, rank = { heading: 3, row: 2, deprecated: 1, ref: 0 };
+    const put = (id, entry) => { if (!ids[id] || rank[entry.kind] > rank[ids[id].kind]) ids[id] = entry; };
     for (const f of state.files) {
       const md = state.text[f.path];
       if (md == null) continue;
-      const body = splitFrontMatter(md).body;
-      for (const h of headings(body)) {
-        const m = /^([A-Z]{1,4}-[A-Z]{2,5}-\d{3})\b\s*(.*)$/.exec(h.text);
-        if (m && !(ids[m[1]] && ids[m[1]].heading)) ids[m[1]] = { file: f.path, anchor: h.slug, title: m[2], heading: true };
-      }
-      for (const line of body.split(/\r?\n/)) {
-        const m = /^\|\s*([A-Z]{1,4}-[A-Z]{2,5}-\d{3})\s*\|(.*)$/.exec(line);
-        if (!m) continue;
-        const cells = m[2].split('|').map(c => c.trim().replace(/`/g, '')).filter(Boolean);
-        const prev = ids[m[1]];
-        if (!prev) ids[m[1]] = { file: f.path, anchor: 'id-' + m[1], title: cells[0] || '', detail: cells.slice(1, 3).join(' · ') };
-        else if (!prev.detail) prev.detail = cells.slice(1, 3).join(' · ');
-      }
+      const r = scan(md);
+      for (const d of r.defs) put(d.id, Object.assign({ file: f.path }, d));
+      for (const row of r.rows) if (row.kind !== 'def') put(row.id, { file: f.path, kind: row.kind === 'deprecated' ? 'deprecated' : 'ref', anchor: 'id-' + row.id, title: row.cells[1] || '', detail: row.cells.slice(2, 4).join(' · ') });
     }
     state.ids = ids;
   }
@@ -130,12 +93,18 @@
 
   // Requirement IDs become links, status words become pills.
   function decorate(root, file) {
+    root.querySelectorAll('table').forEach(t => {
+      const head = t.tHead && t.tHead.rows[0];
+      t.dataset.kind = head ? tableKind([...head.cells].map(c => c.textContent.trim())) : 'def';
+    });
     root.querySelectorAll('tr').forEach(tr => {
       const first = tr.cells[0];
       const id = first && first.textContent.trim();
-      if (id && /^[A-Z]{1,4}-[A-Z]{2,5}-\d{3}$/.test(id)) {
+      if (id && ONLY_ID.test(id)) {
         const def = state.ids[id];
-        if (def && def.file === file && def.anchor === 'id-' + id && !document.getElementById(def.anchor)) tr.id = def.anchor;
+        const kind = tr.closest('table').dataset.kind;
+        const fits = def && kind === { row: 'def', deprecated: 'deprecated', ref: 'ref' }[def.kind];
+        if (fits && def.file === file && def.anchor === 'id-' + id && !document.getElementById(def.anchor)) tr.id = def.anchor;
         first.innerHTML = '<span class="defn">' + esc(id) + '</span>';
       }
     });
@@ -146,7 +115,7 @@
       }
     });
     root.querySelectorAll('h1,h2,h3,h4,h5,h6').forEach(h => {
-      const m = /^([A-Z]{1,4}-[A-Z]{2,5}-\d{3})\b/.exec(h.textContent);
+      const m = new RegExp('^(' + RDKIds.ID + ')\\b').exec(h.textContent);
       if (m) h.innerHTML = h.innerHTML.replace(m[1], '<span class="defn">' + m[1] + '</span>');
     });
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {

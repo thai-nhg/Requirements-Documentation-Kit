@@ -95,7 +95,9 @@ ProjectDocuments/<ProjectName>/
 
 It confirms the path before creating anything, never writes into the kit's `Agent/`, `Context/`, or `User/` folders, asks before writing into a folder that already has files, and warns you if the folder could be committed to a git repository.
 
-To read them in your browser, use `/rdk-view`, or run `npx requirements-documentation-kit view` from your project folder. It opens a local page with search, an outline, and clickable requirement IDs, and reloads while the Agent writes.
+To read them in your browser, use `/rdk-view`, or run `npx requirements-documentation-kit view` from your project folder. It opens a local page with search, an outline, and clickable requirement IDs, and reloads while the Agent writes. To check IDs, references, and tables of contents, run `npx requirements-documentation-kit check`.
+
+The kit updates itself once a day when you run an RDK command, and never changes your documents. Replaced kit files are saved in `RDK/.backup/`. To update now, run `npx requirements-documentation-kit@latest update`.
 
 ## 4. Project Profile, Tier, And Domain Rigor
 

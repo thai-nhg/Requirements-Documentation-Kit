@@ -37,6 +37,10 @@ npx requirements-documentation-kit view
 
 Lệnh mở một trang chạy trên máy bạn (không đưa lên mạng, dùng được khi offline), có danh sách tài liệu, mục lục, tìm kiếm (`Ctrl K`) và các mã yêu cầu như `FR-AUTH-001` bấm được để nhảy tới chỗ định nghĩa. Trang tự cập nhật khi Agent đang ghi file.
 
+Để kiểm tra tài liệu một cách tự động (ID trùng hoặc chưa được định nghĩa, tham chiếu tới mục đã bỏ, mục lục thiếu mục), chạy `npx requirements-documentation-kit check`. `/rdk-validate` tự chạy lệnh này trước khi rà soát.
+
+**Cập nhật.** Kit tự cập nhật: mỗi ngày một lần, lệnh RDK đầu tiên bạn chạy sẽ kiểm tra npm và cập nhật `RDK/` cùng các skill khi có bản mới. Tài liệu của bạn không bao giờ bị đụng tới; file kit nào bị thay thế đều được lưu lại trong `RDK/.backup/`. Muốn cập nhật ngay thì chạy `npx requirements-documentation-kit@latest update`.
+
 ---
 
 ## Tổng Quan

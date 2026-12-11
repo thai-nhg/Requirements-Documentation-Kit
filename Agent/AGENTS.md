@@ -61,22 +61,31 @@ The Agent must never modify `Agent/`, `Context/`, or `User/` during normal requi
 
 ## 3. Execution Sequence
 
-Unless the user's immediate prompt is a minor targeted update, the Agent must bootstrap in this order:
+Unless the user's immediate prompt is a minor targeted update, bootstrap in this order. Read only what the current task needs: the kit is large, and loading files the task does not use costs context without improving the documents.
 
 1. Find and read the project's `00-Project-State.md` (default search: `ProjectDocuments/*/00-Project-State.md`). If several projects match, none is found, or the project uses a custom location, ask the user which project and where.
-2. Read `Agent/01-Core/01-Input Contract.md`.
-3. Read `Agent/01-Core/02-Run Modes.md`.
-4. Read `Agent/01-Core/03-Context Rules.md`.
-5. Read `Agent/01-Core/04-Source Priority.md`.
-6. Read `Agent/01-Core/05-Output Rules.md`.
-7. Read `Agent/01-Core/06-Human Interaction Protocol.md`.
-8. Read `Agent/01-Core/07-Terminology-Glossary Handling.md`.
-9. Read `Agent/01-Core/08-Project Profiles.md`.
-10. Read `Agent/01-Core/09-Document Set And Output Location.md`.
-11. For Stages S0-S2, read `Agent/02-Discovery/01-Discovery Workflow.md`, the question bank, and the output contract and template of each document in the Document Set for that layer.
-12. For Stages S3-S5, read `Context/SRS-TOC.md`, the relevant parts of `Context/SRS-Template.md`, and the relevant workflow under `Agent/03-SRS/`.
-13. For Stage S6, read `Agent/04-Delivery/01-Delivery Workflow.md` and the Backlog or Release Plan template.
-14. Read relevant source material from `Context/` and relevant existing output from `<OutputLocation>/`.
+2. Read the files marked **Always** below, in full.
+3. Read each **When needed** file when its trigger applies, before acting on it. When unsure whether a trigger applies, read the file.
+
+| File | Read |
+|---|---|
+| `Agent/01-Core/05-Output Rules.md` | Always |
+| `Agent/01-Core/06-Human Interaction Protocol.md` | Always |
+| `Agent/01-Core/01-Input Contract.md` | When needed: Stage S0, or the user brings new source material |
+| `Agent/01-Core/02-Run Modes.md` | When needed: the request is anything other than continuing the current stage (audit, change, delivery, a new run mode) |
+| `Agent/01-Core/03-Context Rules.md` | When needed: a source is too large to read whole, or context is filling up |
+| `Agent/01-Core/04-Source Priority.md` | When needed: Stage S0, a new source, or any `[CONFLICT]` |
+| `Agent/01-Core/07-Terminology-Glossary Handling.md` | When needed: Stage S0, a new domain term, a glossary entry, or an Output Language other than English |
+| `Agent/01-Core/08-Project Profiles.md` | When needed: Stage S0, a gate, an approval, or a question about who decides |
+| `Agent/01-Core/09-Document Set And Output Location.md` | When needed: Stage S0, adding or removing a document, or deciding which document owns an item |
+| `Agent/02-Discovery/01-Discovery Workflow.md` | Stages S0-S2, and when resuming a project (its Section 9) |
+| `Agent/02-Discovery/02-Elicitation Question Bank.md` | Stages S0-S2: the section for the active document |
+| Output contract of the active document (`Agent/02-Discovery/03` to `05`, `Agent/03-SRS/02-SRS Output Contract.md`) | While writing or checking that document |
+| `Agent/03-SRS/*` workflows | Stages S3-S5: only the workflow for the active mode |
+| `Agent/04-Delivery/01-Delivery Workflow.md` | Stage S6 |
+| Templates in `Context/` | The template of the active document only. Read it in full for a first draft; otherwise read the section being written (find it by its heading) and the template's opening conventions. For the SRS, read `Context/SRS-TOC.md` first. |
+
+Then read the relevant source material and the existing output in `<OutputLocation>/` for the section being written (`Agent/01-Core/03-Context Rules.md` Section 3).
 
 ## 4. Kit Pipeline
 

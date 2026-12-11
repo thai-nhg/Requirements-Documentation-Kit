@@ -64,6 +64,7 @@ function createServer(projects) {
       if (!full || !fs.existsSync(full)) return send(res, 404, 'Not found');
       return send(res, 200, fs.readFileSync(full, 'utf8'), 'text/markdown');
     }
+    if (url.pathname === '/ids.js') return send(res, 200, fs.readFileSync(path.join(__dirname, 'ids.js')), TYPES['.js']);
     const rel = url.pathname === '/' ? 'index.html' : decodeURIComponent(url.pathname.slice(1));
     const full = path.resolve(VIEWER_DIR, rel);
     if (!full.startsWith(VIEWER_DIR + path.sep) || !fs.existsSync(full) || fs.statSync(full).isDirectory()) {

@@ -37,6 +37,10 @@ npx requirements-documentation-kit view
 
 It opens a local page (only on your machine, works offline) with a sidebar of documents, an outline, search (`Ctrl K`), and clickable requirement IDs such as `FR-AUTH-001`. The page reloads by itself while the Agent writes.
 
+To check the documents mechanically (duplicate or undefined IDs, references to deprecated items, tables of contents that miss a section), run `npx requirements-documentation-kit check`. `/rdk-validate` runs it for you before its own review.
+
+**Updating.** The kit keeps itself current: once a day, the first RDK command you run checks npm and updates `RDK/` and the skills when a new version exists. Your documents are never touched, and any kit file that is replaced is saved in `RDK/.backup/`. To update right away, run `npx requirements-documentation-kit@latest update`.
+
 ---
 
 ## Overview

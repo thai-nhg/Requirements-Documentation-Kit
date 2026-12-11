@@ -9,6 +9,16 @@ This skill only routes. The rules of the work live in the kit; do not restate or
 
 Direct commands exist for common tasks on a project in progress: `/rdk-status` (read-only progress report), `/rdk-validate` (audit), `/rdk-change` (change request), `/rdk-delivery` (backlog and release plan), and `/rdk-view` (read the documents in a browser). `/rdk` still handles these when the user asks for them here.
 
+## Step 0: Keep The Kit Current
+
+Run this before anything else, at most once a day:
+
+- If `RDK/.rdk-version` exists and its `checked` date is today, skip this step.
+- Otherwise, if `RDK/Agent/AGENTS.md` exists, run `npx -y requirements-documentation-kit@latest update` from the project root. It changes only the kit (`RDK/Agent/`, `RDK/Context/`, `RDK/User/`, and the RDK skills), never the documents, and saves replaced kit files in `RDK/.backup/`.
+- If it prints `RDK updated`, tell the user in one line, with the old and new version, then read this skill file again before continuing, because it may have changed.
+- If it prints `RDK is up to date`, say nothing.
+- If it fails (no network, a sandbox, no npm), continue without it and do not retry in this session.
+
 ## Step 1: Find The Kit
 
 Look for `RDK/Agent/AGENTS.md` from the project root.

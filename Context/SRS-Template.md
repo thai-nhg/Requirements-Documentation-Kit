@@ -26,7 +26,7 @@ tags:
 
 ## Table Of Contents
 
-Keep only the sections present for the project. List the rest on one `Omitted Sections` line after the table of contents (`Agent/03-SRS/02-SRS Output Contract.md` Section 7). Do not write placeholders for them.
+Keep only the sections present for the project. List the rest on one `Omitted Sections` line after the table of contents (`Agent/03-SRS/02-SRS Output Contract.md` Section 7). Do not write placeholders for them. The table of contents lists every section and subsection that is present, down to level 3 (`###`), and is updated whenever one is added.
 
 - [0. Document Control](#0-document-control)
   - [0.1 Document Information](#01-document-information)

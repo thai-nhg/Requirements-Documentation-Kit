@@ -90,7 +90,7 @@ Follow `Agent/01-Core/09-Document Set And Output Location.md` Section 5.
 
 ### 5.1 Goals And Non-Goals
 
-- Every goal has a measurable success metric with a target and an evaluation time, or an Open Question asking for them.
+- Every goal has a measurable success metric with a target and an evaluation time, or an Open Question asking for them. The metric, target, measurement method, and evaluation time go in the Success Criteria table of Section 3 (`SC` IDs), or in the BRS or BRD when one exists.
 - A success criterion or release criterion that uses a statistic (percentage, rate, percentile, accuracy, precision, recall) states its measurement method: population, ground truth, matching rule, and computation (`Agent/03-SRS/03-Requirement Writing Rules.md` Section 8.1).
 - Non-goals state explicitly what the product or release will not do. They prevent scope creep and are as important as goals.
 

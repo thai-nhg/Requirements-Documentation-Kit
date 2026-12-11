@@ -28,6 +28,7 @@ This template follows the Business Requirements Specification (BRS) content desc
 ## Table Of Contents
 
 - [0. Document Control](#0-document-control)
+  - [Revision History](#revision-history)
 - [1. Introduction](#1-introduction)
   - [1.1 Business Purpose](#11-business-purpose)
   - [1.2 Business Scope](#12-business-scope)
@@ -54,6 +55,10 @@ This template follows the Business Requirements Specification (BRS) content desc
 - [6. Preliminary Life-Cycle Concepts](#6-preliminary-life-cycle-concepts)
 - [7. Project Constraints](#7-project-constraints)
 - [8. Open Questions, Decisions And Risks](#8-open-questions-decisions-and-risks)
+  - [8.1 Open Questions](#81-open-questions)
+  - [8.2 Decisions](#82-decisions)
+  - [8.3 Business Risks](#83-business-risks)
+  - [8.4 Deprecated Items](#84-deprecated-items)
 - [9. Approval](#9-approval)
 
 ## 0. Document Control

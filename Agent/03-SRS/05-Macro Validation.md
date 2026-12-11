@@ -83,6 +83,8 @@ ISO/IEC/IEEE 29148 defines characteristics for a *set* of requirements, in addit
 | SC3 | Section metadata | Do major sections include date, status, author? | Warning |
 | SC4 | Formatting | Does markdown follow `05-Output Rules.md`? | Warning |
 | SC5 | Appendix completeness | Are glossary, TBD, and supporting items present when needed? | Warning |
+| SC6 | Table of contents | In every document of the Document Set, does each table of contents link resolve, and is every level-2 and level-3 heading listed, including subsections? | Warning |
+| SC7 | Keyword language | When the Output Language is not English, are the Given/When/Then and mandatory keywords either translated or defined in the glossary (`Agent/01-Core/07-Terminology-Glossary Handling.md`)? | Warning |
 
 ## 8. Validation Report Format
 
@@ -92,8 +94,10 @@ Each check is performed by one or both methods, and the report states which:
 
 | Method | Meaning | Suitable For |
 |---|---|---|
-| Mechanical | Script or pattern search over IDs, links, headings, markers, and fields | CC2, CC3, CC5, TC1, TC5, TC6, SC1-SC4, counts |
+| Mechanical | Script or pattern search over IDs, links, headings, markers, and fields | CC2, CC3, CC5, TC1, TC5, TC6, SC1-SC4, SC6, SC7, counts |
 | Semantic | Reading the content and judging its meaning | CC1, CC6, CC10, MC12, MC13, RS1-RS5, C1-C3, C10, C11 |
+
+Run the kit's checker first instead of writing a script: `npx requirements-documentation-kit check <OutputLocation> --json`. It applies `Agent/01-Core/05-Output Rules.md` Section 4.1 and reports CC2 (duplicate IDs), CC3 (references to undefined IDs), TC6 (references to deprecated IDs), SC6 (tables of contents), SC7 (untranslated keywords), and marker counts for MC7. Record its findings as Mechanical; a clean result does not pass the semantic part of any check. If the command cannot run, do the same checks by pattern search and say so in the report.
 
 A check that needs semantic reading (for example CC6 conflict detection, CC10 premise consistency, RS2 consistency) must not be reported as `PASS` when only a mechanical method was applied. Report it as `NOT RUN` or `PARTIAL` with the reason, and do not count it as passed.
 

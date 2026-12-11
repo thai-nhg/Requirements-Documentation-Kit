@@ -47,6 +47,10 @@ This template follows widely published product management practice (SVPG, Aha!, 
 - [12. Release Criteria](#12-release-criteria)
 - [13. Milestones](#13-milestones)
 - [14. Risks, Open Questions And Decisions](#14-risks-open-questions-and-decisions)
+  - [14.1 Open Questions](#141-open-questions)
+  - [14.2 Decisions](#142-decisions)
+  - [14.3 Product Risks](#143-product-risks)
+  - [14.4 Deprecated Items](#144-deprecated-items)
 - [15. Approval](#15-approval)
 
 ## 0. Document Control And Change History
@@ -96,11 +100,17 @@ Variants: Lean, Standard.
 **Status**: DRAFT
 **Author**: Agent
 
-Variants: Lean, Standard. Reference `BG` and `SC` IDs from the BRS or BRD when they exist.
+Variants: Lean, Standard. When a BRS or BRD exists, reference its `BG` and `SC` IDs in the Goals table and omit the Success Criteria table. When none exists, the PRD owns both.
 
-| Goal ID | Goal | Metric | Target | Evaluation Time | Source | Status |
+| Goal ID | Goal | Success Criteria | Source | Status |
+|---|---|---|---|---|
+| BG-GEN-001 | `<Goal>` | `<SC IDs>` | `<Source>` | DRAFT |
+
+Success criteria (only when no BRS or BRD exists):
+
+| Success Criterion ID | Related Goal | Metric | Target | Measurement Method | Evaluation Time | Owner |
 |---|---|---|---|---|---|---|
-| BG-GEN-001 | `<Goal>` | `<SC ID or metric>` | `<Target>` | `<Date or period>` | `<Source>` | DRAFT |
+| SC-GEN-001 | `<BG ID>` | `<Metric>` | `<Target>` | `<Method>` | `<Date or period>` | `<Owner>` |
 
 ## 4. Non-Goals And Out Of Scope
 

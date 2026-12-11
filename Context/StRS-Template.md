@@ -30,6 +30,7 @@ This template follows the Stakeholder Requirements Specification (StRS) content 
 ## Table Of Contents
 
 - [0. Document Control](#0-document-control)
+  - [Revision History](#revision-history)
 - [1. Introduction](#1-introduction)
   - [1.1 Stakeholder Purpose](#11-stakeholder-purpose)
   - [1.2 Stakeholder Scope](#12-stakeholder-scope)
@@ -52,6 +53,10 @@ This template follows the Stakeholder Requirements Specification (StRS) content 
   - [6.6 Retirement Concept](#66-retirement-concept)
 - [7. Project Constraints](#7-project-constraints)
 - [8. Open Questions, Decisions And Risks](#8-open-questions-decisions-and-risks)
+  - [8.1 Open Questions](#81-open-questions)
+  - [8.2 Decisions](#82-decisions)
+  - [8.3 Stakeholder Risks](#83-stakeholder-risks)
+  - [8.4 Deprecated Items](#84-deprecated-items)
 - [9. Stakeholder Requirements Traceability](#9-stakeholder-requirements-traceability)
 - [10. Approval](#10-approval)
 

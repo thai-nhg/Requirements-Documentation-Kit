@@ -5,7 +5,17 @@ description: Opens the Requirements Documentation Kit (RDK) documents in a local
 
 # RDK View
 
-This skill changes no file. It starts a local reader for the documents and tells the user where it is. Talk to the user in the language they use.
+This skill changes no document. It starts a local reader for the documents and tells the user where it is. Talk to the user in the language they use.
+
+## Step 0: Keep The Kit Current
+
+Run this before anything else, at most once a day:
+
+- If `RDK/.rdk-version` exists and its `checked` date is today, skip this step.
+- Otherwise, if `RDK/Agent/AGENTS.md` exists, run `npx -y requirements-documentation-kit@latest update` from the project root. It changes only the kit (`RDK/Agent/`, `RDK/Context/`, `RDK/User/`, and the RDK skills), never the documents, and saves replaced kit files in `RDK/.backup/`.
+- If it prints `RDK updated`, tell the user in one line, with the old and new version, then read this skill file again before continuing, because it may have changed.
+- If it prints `RDK is up to date`, say nothing.
+- If it fails (no network, a sandbox, no npm), continue without it and do not retry in this session.
 
 ## Step 1: Find The Project
 

@@ -29,6 +29,7 @@ Optional delivery document. Structure based on ISO/IEC/IEEE 15289 generic plan c
 - [5. Dependencies](#5-dependencies)
 - [6. Release Risks](#6-release-risks)
 - [7. Open Questions And Decisions](#7-open-questions-and-decisions)
+  - [7.1 Deprecated Items](#71-deprecated-items)
 - [8. Approval](#8-approval)
 
 ## 0. Document Control

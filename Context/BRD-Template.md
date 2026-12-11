@@ -29,6 +29,7 @@ This template is based on the IIBA BABOK v3 requirements classification (busines
 ## Table Of Contents
 
 - [0. Document Control](#0-document-control)
+  - [Revision History](#revision-history)
 - [1. Executive Summary](#1-executive-summary)
 - [2. Business Context](#2-business-context)
   - [2.1 Background](#21-background)
@@ -57,6 +58,10 @@ This template is based on the IIBA BABOK v3 requirements classification (busines
 - [8. Data And Reporting Needs](#8-data-and-reporting-needs)
 - [9. Privacy And Compliance Considerations](#9-privacy-and-compliance-considerations)
 - [10. Risks, Open Questions And Decisions](#10-risks-open-questions-and-decisions)
+  - [10.1 Open Questions](#101-open-questions)
+  - [10.2 Decisions](#102-decisions)
+  - [10.3 Business Risks](#103-business-risks)
+  - [10.4 Deprecated Items](#104-deprecated-items)
 - [11. Glossary](#11-glossary)
 - [12. Approval](#12-approval)
 

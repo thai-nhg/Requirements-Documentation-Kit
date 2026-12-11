@@ -126,7 +126,7 @@ Domain Rigor and the content of the project adjust the table:
 - Section 6: `R` means use cases are required for `Standard` and `Strict` domains. `Light` domains add a use case only when Section 2.2.3 requires it. At Tier 0 and Tier 1, the Agent may recommend use cases only for a `Strict` domain, naming the flow that its requirements cannot show.
 - Section 7: becomes `R` at every Tier when any domain has driver D1 or is `Strict`. The catalogue (7.1) follows the table; the details (7.2) follow Section 2.2.3.
 - Section 9: becomes `R` at every Tier when any domain has driver D4 or when the system stores business data (Section 6, item 10).
-- Section 11: at Tier 0 and Tier 1, write the catalogue (11.1) and, when needed, the details (11.2). Do not write the category subsections 11.3 to 11.16.
+- Section 11: at Tier 0 and Tier 1, write the catalogue (11.1) and, when needed, the details (11.2). Do not write the category subsections 11.3 to 11.16. When a Profile Override (Section 4) requires 11.8 Privacy or 11.15 Compliance, write those requirements as catalogue rows in 11.1 (`NFR-PRIV-NNN`, `NFR-COMPL-NNN`), with details in 11.2 when needed; the override is met without the subsection.
 - Section 13: becomes `R` at every Tier when any domain has driver D2.
 - Section 14: when omitted, errors and boundary cases live in the acceptance criteria at the depth Section 2.2.3 requires.
 - Section 18: at Tier 0, 18.4 Deprecated Items is added when an item is deprecated.
@@ -142,6 +142,8 @@ Apply the Tier table first, then these overrides. An override can only make a se
 | 17. Open Questions, Decisions and Risks | R | R | R |
 | 21. SRS Review Checklist | No override | C | R |
 | 22. Approval | No override | C | R |
+
+At Tier 0 and Tier 1, an `R` for 11.8 or 11.15 is met by catalogue rows in 11.1 (Section 3, Section 11 note).
 
 ## 5. Upstream Documents
 

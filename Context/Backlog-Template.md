@@ -29,6 +29,7 @@ This backlog defines **what** will be delivered and in which order. It does not 
 - [5. Ordered Backlog](#5-ordered-backlog)
 - [6. Story Details](#6-story-details)
 - [7. Open Questions And Decisions](#7-open-questions-and-decisions)
+  - [7.1 Deprecated Items](#71-deprecated-items)
 
 ## 0. Document Control
 

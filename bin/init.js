@@ -1,77 +1,28 @@
 #!/usr/bin/env node
+// requirements-documentation-kit [update | view | check]
 
-if (process.argv[2] === 'view') {
-  require('./view.js');
-} else {
-
-const fs = require('fs');
 const path = require('path');
+const command = process.argv[2];
 
-const foldersToCopy = ['Agent', 'Context', 'User'];
-const sourceDir = path.join(__dirname, '..');
-const targetDir = path.join(process.cwd(), 'RDK');
-// One shared copy in .agents/skills (read by Codex and Antigravity); .claude/skills links to it for Claude Code.
-const sharedSkillsDir = path.join(process.cwd(), '.agents', 'skills');
-const claudeSkillsDir = path.join(process.cwd(), '.claude', 'skills');
+if (command === 'view') require('./view.js');
+else if (command === 'check') require('./check.js');
+else {
+  const { install } = require('./install.js');
+  const { version } = require('../package.json');
+  const r = install({ sourceDir: path.join(__dirname, '..'), cwd: process.cwd(), version });
+  const changes = `${r.added.length} added, ${r.updated.length} updated, ${r.removed.length} removed`;
+  const saved = r.backup ? `\nYour previous copies of replaced files are in ${r.backup}/` : '';
 
-function copyRecursiveSync(src, dest) {
-  const exists = fs.existsSync(src);
-  const stats = exists && fs.statSync(src);
-  const isDirectory = exists && stats.isDirectory();
-  
-  if (isDirectory) {
-    if (!fs.existsSync(dest)) {
-      fs.mkdirSync(dest, { recursive: true });
-    }
-    fs.readdirSync(src).forEach(function(childItemName) {
-      copyRecursiveSync(path.join(src, childItemName), path.join(dest, childItemName));
-    });
+  if (command === 'update') {
+    if (r.from === version && !r.added.length && !r.updated.length && !r.removed.length) console.log(`RDK is up to date (${version}).`);
+    else console.log(`RDK updated ${r.from || 'from an earlier version'} -> ${version}: ${changes}.${saved}`);
   } else {
-    if (!fs.existsSync(dest)) {
-      fs.copyFileSync(src, dest);
-    } else {
-      console.log(`Skipped existing file: ${dest}`);
-    }
+    console.log(r.from ? `Requirements Documentation Kit ${r.from} -> ${version}: ${changes}.${saved}` : `Requirements Documentation Kit ${version} installed in RDK/.`);
+    console.log(`Skills in .agents/skills/ (Codex, Antigravity), linked from .claude/skills/ (Claude Code): ${r.skills.join(', ')}`);
+    console.log('Start with /rdk in Claude Code or Antigravity, or $rdk in Codex.');
+    console.log('Other commands: rdk-status, rdk-validate, rdk-change, rdk-delivery, rdk-view.');
+    console.log('Read your documents in the browser: npx requirements-documentation-kit view');
+    console.log('Check IDs, references and tables of contents: npx requirements-documentation-kit check');
+    console.log('The kit updates itself once a day when you run an RDK command; to update now: npx requirements-documentation-kit@latest update');
   }
-}
-
-console.log('Initializing Requirements Documentation Kit templates...');
-
-foldersToCopy.forEach(folder => {
-  const src = path.join(sourceDir, folder);
-  const dest = path.join(targetDir, folder);
-  
-  if (fs.existsSync(src)) {
-    copyRecursiveSync(src, dest);
-    console.log(`Copied ${folder}/`);
-  } else {
-    console.warn(`Warning: Folder ${folder} not found in the package.`);
-  }
-});
-
-const skills = fs.readdirSync(path.join(sourceDir, 'Skills'));
-fs.mkdirSync(claudeSkillsDir, { recursive: true });
-skills.forEach(skill => {
-  const shared = path.join(sharedSkillsDir, skill);
-  const claude = path.join(claudeSkillsDir, skill);
-  copyRecursiveSync(path.join(sourceDir, 'Skills', skill), shared);
-  if (fs.existsSync(claude)) {
-    console.log(`Skipped existing skill: ${claude}`);
-    return;
-  }
-  try {
-    // 'junction' lets Windows link folders without admin rights; other systems ignore the type.
-    fs.symlinkSync(shared, claude, 'junction');
-  } catch (err) {
-    // shortcut: this copy does not follow later updates to .agents/skills; delete it and re-run init to relink.
-    copyRecursiveSync(shared, claude);
-    console.log(`Could not link ${claude} (${err.code}); copied instead.`);
-  }
-});
-console.log(`Installed skills in .agents/skills/ (Codex, Antigravity), linked from .claude/skills/ (Claude Code): ${skills.join(', ')}`);
-
-console.log('Done! Templates have been copied to the RDK/ directory.');
-console.log('Start with /rdk in Claude Code or Antigravity, or $rdk in Codex.');
-console.log('Other commands: rdk-status, rdk-validate, rdk-change, rdk-delivery, rdk-view.');
-console.log('Read your documents in the browser: npx requirements-documentation-kit view');
 }

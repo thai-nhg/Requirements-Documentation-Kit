@@ -1,6 +1,6 @@
 {
   "name": "requirements-documentation-kit",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "A comprehensive kit of Markdown templates and guides for requirements documentation.",
   "main": "index.js",
   "bin": {
@@ -8,7 +8,7 @@
     "req-doc-kit": "bin/init.js"
   },
   "scripts": {
-    "test": "node --test bin/view.test.js"
+    "test": "node --test bin/view.test.js bin/install.test.js bin/check.test.js"
   },
   "keywords": [
     "requirements",

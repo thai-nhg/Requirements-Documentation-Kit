@@ -121,6 +121,17 @@ Rules:
 - IDs are permanent. Do not reuse an ID after deprecation.
 - Use `GEN` for general document items without a natural domain.
 
+### 4.1 Where An ID Is Defined
+
+Tools and reviewers find an item's definition by these rules, so write IDs in this form:
+
+- An item is defined by a heading that starts with its ID (`#### FR-AUTH-001 Sign In`), or by a table row whose first cell is its ID.
+- Tables that only list or summarize items defined elsewhere do not define them: the Functional Requirement Index (SRS 8.1), the Traceability Matrix (SRS 16.1), the Feature Map (SRS 5.1), BRD 6.1, StRS Sections 3, 4 and 9, and the Open Questions Summary and Decisions Log of `00-Project-State.md`. Keep their header rows as in the templates; the header identifies them.
+- The Deprecated Items register records a retired ID; it does not define an active item.
+- One file may hold an item twice only as a catalogue row plus a detail heading (for example SRS 11.1 and 11.2, PRD 7.1 and 7.2). Consecutive rows with the same ID in one table (process steps) count once.
+- Each item is defined in one document only. Other documents reference it.
+- `npx requirements-documentation-kit check` applies these rules and reports duplicate IDs, references to undefined or deprecated IDs, and tables of contents that do not match the headings.
+
 ## 5. Section Metadata
 
 Each major SRS section must begin with:
