@@ -27,6 +27,15 @@ Then use these commands in your Agent (Claude Code and Antigravity use `/rdk...`
 | `/rdk-validate` | Audits the documents without changing them and writes a validation report. |
 | `/rdk-change` | Changes existing requirements through a change request with impact analysis. |
 | `/rdk-delivery` | Builds the optional Product Backlog and/or Release Plan (Delivery Planning). |
+| `/rdk-view` | Opens the documents in a local browser page for reading (see below). |
+
+To read the documents in your browser instead of as raw Markdown, use `/rdk-view` in your Agent, or run this from your project folder:
+
+```bash
+npx requirements-documentation-kit view
+```
+
+It opens a local page (only on your machine, works offline) with a sidebar of documents, an outline, search (`Ctrl K`), and clickable requirement IDs such as `FR-AUTH-001`. The page reloads by itself while the Agent writes.
 
 ---
 

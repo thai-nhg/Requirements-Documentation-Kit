@@ -27,6 +27,15 @@ Sau đó dùng các lệnh sau trong Agent (Claude Code và Antigravity dùng `/
 | `/rdk-validate` | Kiểm tra tài liệu mà không sửa và ghi báo cáo validation. |
 | `/rdk-change` | Thay đổi requirement đã có qua change request, kèm phân tích ảnh hưởng. |
 | `/rdk-delivery` | Tạo Product Backlog và/hoặc Release Plan (tùy chọn, bước Lập kế hoạch triển khai). |
+| `/rdk-view` | Mở tài liệu trên trang trình duyệt chạy trên máy để đọc (xem bên dưới). |
+
+Để đọc tài liệu trên trình duyệt thay vì đọc file Markdown thô, dùng `/rdk-view` trong Agent, hoặc chạy lệnh này trong thư mục dự án:
+
+```bash
+npx requirements-documentation-kit view
+```
+
+Lệnh mở một trang chạy trên máy bạn (không đưa lên mạng, dùng được khi offline), có danh sách tài liệu, mục lục, tìm kiếm (`Ctrl K`) và các mã yêu cầu như `FR-AUTH-001` bấm được để nhảy tới chỗ định nghĩa. Trang tự cập nhật khi Agent đang ghi file.
 
 ---
 

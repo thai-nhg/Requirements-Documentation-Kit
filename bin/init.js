@@ -1,5 +1,9 @@
 #!/usr/bin/env node
 
+if (process.argv[2] === 'view') {
+  require('./view.js');
+} else {
+
 const fs = require('fs');
 const path = require('path');
 
@@ -68,4 +72,6 @@ console.log(`Installed skills in .agents/skills/ (Codex, Antigravity), linked fr
 
 console.log('Done! Templates have been copied to the RDK/ directory.');
 console.log('Start with /rdk in Claude Code or Antigravity, or $rdk in Codex.');
-console.log('Other commands: rdk-status, rdk-validate, rdk-change, rdk-delivery.');
+console.log('Other commands: rdk-status, rdk-validate, rdk-change, rdk-delivery, rdk-view.');
+console.log('Read your documents in the browser: npx requirements-documentation-kit view');
+}

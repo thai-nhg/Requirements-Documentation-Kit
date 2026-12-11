@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RDK Reader</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="viewer.css">
+<script>document.documentElement.dataset.theme = localStorage.getItem('rdk-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
+</head>
+<body>
+<a class="skip" href="#doc">Skip to document</a>
+<div class="shell">
+  <aside class="side" aria-label="Documents">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">RD<b>K</b></span>
+      <span class="brand-text">Requirements Reader</span>
+    </div>
+    <label class="project-pick" hidden>
+      <span class="label">Project</span>
+      <select id="project"></select>
+    </label>
+    <p class="project-name" id="project-name"></p>
+    <p class="stage" id="stage" hidden></p>
+    <button class="search-open" id="search-open" type="button">
+      <span>Search documents</span><kbd>Ctrl K</kbd>
+    </button>
+    <nav id="nav"></nav>
+    <div class="side-foot">
+      <span id="updated" aria-live="polite"></span>
+      <button class="theme" id="theme" type="button" aria-label="Switch light or dark mode">Dark</button>
+    </div>
+  </aside>
+
+  <main id="doc" tabindex="-1">
+    <header class="doc-head">
+      <p class="crumb" id="crumb"></p>
+      <p class="meta" id="meta"></p>
+    </header>
+    <article class="prose" id="content"><p class="empty">Loading documents…</p></article>
+  </main>
+
+  <aside class="toc" aria-label="On this page">
+    <p class="label">On this page</p>
+    <ol id="toc"></ol>
+  </aside>
+</div>
+
+<div class="search" id="search" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search documents">
+    <input id="search-input" type="text" placeholder="Search requirements, IDs, headings…" autocomplete="off" spellcheck="false">
+    <ol id="search-results" role="listbox"></ol>
+    <p class="search-hint"><kbd>↑</kbd> <kbd>↓</kbd> to move · <kbd>Enter</kbd> to open · <kbd>Esc</kbd> to close</p>
+  </div>
+</div>
+
+<div class="peek" id="peek" role="tooltip" hidden></div>
+
+<script src="vendor/marked.umd.js"></script>
+<script src="viewer.js"></script>
+</body>
+</html>
