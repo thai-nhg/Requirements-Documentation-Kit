@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="t">
+  <title id="t">Requirements Documentation Kit</title>
+  <defs>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF4D4D"/>
+      <stop offset="1" stop-color="#C8102E"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.38" r="0.6">
+      <stop offset="0" stop-color="#3A0A10"/>
+      <stop offset="1" stop-color="#0B0B0D"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#glow)"/>
+  <!-- three stacked pages: business, product, software layers -->
+  <rect x="196" y="62" width="168" height="212" rx="18" fill="#5C0A14" transform="rotate(10 280 168)"/>
+  <rect x="172" y="70" width="168" height="212" rx="18" fill="#9E1426" transform="rotate(4 256 176)"/>
+  <rect x="148" y="78" width="168" height="212" rx="18" fill="url(#red)"/>
+  <g stroke="#FFFFFF" stroke-width="12" stroke-linecap="round">
+    <line x1="180" y1="126" x2="284" y2="126"/>
+    <line x1="180" y1="164" x2="264" y2="164" opacity="0.85"/>
+    <line x1="180" y1="202" x2="248" y2="202" opacity="0.7"/>
+  </g>
+  <path d="M236 246 l18 18 l36 -40" fill="none" stroke="#0B0B0D" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="256" y="420" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="104" font-weight="800" letter-spacing="6" fill="#FFFFFF">RD<tspan fill="#FF3B3B">K</tspan></text>
+</svg>

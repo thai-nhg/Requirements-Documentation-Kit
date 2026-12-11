@@ -5,7 +5,7 @@ description: Audits the requirements documents of a Requirements Documentation K
 
 # RDK Validate
 
-This skill only routes. The rules of the work live in the kit; do not restate or override them. Any text the user typed after the command is the scope of the audit. Talk to the user in the language they use.
+This skill only routes. The rules of the work live in the kit; do not restate or override them. Any text the user typed after the command is the scope of the audit. Talk to the user in the language they use. Name stages and source priorities in words, not by code alone, for example "Project Setup" instead of "S0" and "Meeting notes (P3)" instead of "P3" (`RDK/Agent/AGENTS.md` Section 4).
 
 ## Step 1: Find The Kit And The Project
 

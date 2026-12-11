@@ -84,6 +84,18 @@ Unless the user's immediate prompt is a minor targeted update, the Agent must bo
 S0 Intake -> S1 Business (BRS/BRD) -> S2 Stakeholder & Product (StRS/PRD) -> S3 SRS Outline -> S4 SRS Incremental -> S5 Validation & Baseline -> S6 Delivery (optional)
 ```
 
+Stage codes are for the kit files. Users do not know them. In anything the user reads (messages, questions, halts, gate summaries, `OQ-Answers.md`), name the stage in words, in the user's language; add the code in parentheses only where it helps, for example "Business Documents (S1)". Do the same for source priorities, for example "Meeting notes (P3)" (`Agent/01-Core/04-Source Priority.md` Section 2), and for run modes, by their name instead of their number. In `00-Project-State.md`, write the code and the name, for example `S1 Business Documents`.
+
+| Code | Name For The User |
+|---|---|
+| S0 | Project Setup |
+| S1 | Business Documents |
+| S2 | Users & Product Documents |
+| S3 | SRS Outline |
+| S4 | SRS Writing |
+| S5 | SRS Review & Baseline |
+| S6 | Delivery Planning (optional) |
+
 Stages for documents that are not in the Document Set are skipped and recorded as skipped. Each stage ends with a gate confirmed by the human. The Agent records the current stage and the next step in `00-Project-State.md`. Details: `Agent/02-Discovery/01-Discovery Workflow.md`.
 
 ## 5. Core Rules Of Engagement

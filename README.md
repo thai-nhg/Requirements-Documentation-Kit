@@ -6,6 +6,7 @@
 [![Syntax: EARS](https://img.shields.io/badge/Syntax-EARS-orange?style=for-the-badge)](https://ears.requirements.org/)
 [![Collaborative: Agent-User](https://img.shields.io/badge/Workflow-Agent--User-brightgreen?style=for-the-badge)]()
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
+[![Agensi: Requirements Documentation Kit](https://img.shields.io/badge/Agensi-Requirements%20Documentation%20Kit-5B6CFF?style=for-the-badge&logo=data%3Aimage%2Fpng%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAEqUlEQVR42u1WW29UVRT%2B1t7n9Mx0Wtrh0qQhgFEEM9FEok9iUhQlJhpjhJPaKqXae0vBxgfjgx5OIi8aTBCKMlCQS1U62hCVmKAmrQ%2F%2BA0u8E29AFdrpXM%2Bcs%2FfyoUzFMsXGaHzp97j3%2BfbZa63vW2sDC1jAAv5nUKlFx2ExNlZ6LxYDuy7pUnu2zbLU%2BngMNLILioj437k2c4nLMf2To4zZkbsuabs5dYdVbnbrQHsgUximgmDNSkgrlfLOniYaBlgA05lwHEe4LunNrem2ciu8zgR8aWjSClDksWYKODm598SJ5T9Of%2BvqEiVgsu2EiMVs%2Fu5S%2BuNA8xcM6xuhywzTLIBIsiId9v1spy7jzYl91eedXdN81yW9bXt2vRdgv0Hh10MSClIh8EBSwi%2BQt46VvuXkG5WP2zbLRILUnPVr35nr6urzj86Vsi1dyab6zuTb05wh6Tgs4DiitSf7adt2%2F4G5eI1dyeFnerJPzNYKTZeUiYi4oX1q6SJhflRmhrZcvIgL0SjExAQ0AIyPg9auBcXj5De1TZ5RRAcG41VnAKCxdarNFGrDsXj0SdvmMgAzEUajELW1UN9euXyb0KEBMxfZNDCANBEAEJNtsyz%2BqGpZ6hAgzh0%2BUPFqXR0bo6MUlHKHsTh5F5HYVy1yG5WqqMqH9IdUZtZnzlvfDw1Bz1a747DhuhQ0dmRekQZZNy8N940BBsagZjTwSMMvSxdHy93jB6I981HvlpbJF4Ige7ZiUfkyZrVqcP%2BSg%2FPhNfX8dtTIfbXjyJF7UwBAHX1BE5GO5NizuGByWBqCBKyJyeTgqbeW%2FARmwtWI6rb9EFpdu6I9JGREBPCFUJbPYGKdF6YW%2BZz6%2BtBrkQ%2BmLUlcdNWOHd7t4UjZo1n2C1rDZBIEITX7KmP4OqiFDsBMkhie7weGZiEymTzN9slNAPKpgNgMyNCapYQONEBSQDBCnk%2Bhv8a7CwAwlS9QIJXwOBCaQgWlAkvIgJCHmDm%2Bvjm7gg3VNnS48qX5pLKh7fftBS%2F3uSXNGi1Dy949XP3OfHhP9yZ3m156dzy%2BPAsAdNUSEjEgfCl9Skl5erA%2FfLyubkSOjt53nQhHALFqPB0TxANVpnpwMo9qZmM4FKp4rDaKX10XCigtwubn0s9LpddM3VPZji8hZ0RYrFVL96XVOR05eSUV2ZT7eSRbU7OBYzHMHHbhAmQ8Tn7rs6n3BfNgfO%2BiYQDY2p7pZcKdJw9GWtrb2ayt%2FdOGI4CoGQNHoxPLC2bZUASRh%2Fv76XLR%2Btc1oubOnNvS6e2ZM%2FU9mc1be1PvFTm2PSTrHDaaerOfNXZk18%2FFa%2B1Nn2juznSUbETXtuKVK9eEJnO3fsKGdVwF%2FnmShql8xcIAK8CkwH8xb%2FLWxL7Kc45zTSvu8TcEgd7NWrys4MEki5XyRCGQXtiUd0tL33%2BsP%2FSQbbNIJEgD05m9ZhgRx2LMrkuZp7qTfVIbDYHGSlaBISAQ%2BNAkhaXyek%2FizfIxgKk4lq%2BWcKR%2BW%2BGYWS42Cli%2BICHARIKEUoLKsz52AiiW9EZjeT5j9T8ax8VM3OhBAiRQcpqBeK4Hyd89ZBawgAX8r%2FgDnl5SPQFA%2FyoAAAAASUVORK5CYII%3D)](https://www.agensi.io/skills/requirements-documentation-kit)
 
 ### Quick Start
 
@@ -15,6 +16,8 @@ Initialize the kit into an `RDK/` folder in your project directory:
 npx requirements-documentation-kit
 ```
 
+Also available as a skill on [Agensi](https://www.agensi.io/skills/requirements-documentation-kit): load it in your Agent from there instead of copying the skill files. You still run the `npx` command above to install the kit.
+
 Then use these commands in your Agent (Claude Code and Antigravity use `/rdk...`; Codex uses `$rdk...`):
 
 | Command | What It Does |
@@ -23,7 +26,7 @@ Then use these commands in your Agent (Claude Code and Antigravity use `/rdk...`
 | `/rdk-status` | Read-only report: settings, current stage, document statuses, open questions, next step. |
 | `/rdk-validate` | Audits the documents without changing them and writes a validation report. |
 | `/rdk-change` | Changes existing requirements through a change request with impact analysis. |
-| `/rdk-delivery` | Builds the optional Product Backlog and/or Release Plan (Stage S6). |
+| `/rdk-delivery` | Builds the optional Product Backlog and/or Release Plan (Delivery Planning). |
 
 ---
 
@@ -46,12 +49,12 @@ The kit stays at **requirements analysis**. It does not produce wireframes, API 
 
 ## What's New In 2.0
 
-*   **Domain Rigor**: In Stage S3 each requirement domain (for example `AUTH`, `PAY`, `RISK`) gets a level, `Light`, `Standard`, or `Strict`, from eight complexity drivers. Simple domains stay short; domains with formulas, permissions, or legal duties are specified in full. Depth is never limited by page count, team size, or schedule.
+*   **Domain Rigor**: In the SRS Outline step each requirement domain (for example `AUTH`, `PAY`, `RISK`) gets a level, `Light`, `Standard`, or `Strict`, from eight complexity drivers. Simple domains stay short; domains with formulas, permissions, or legal duties are specified in full. Depth is never limited by page count, team size, or schedule.
 *   **Requirements, not design**: The SRS data model stays conceptual and logical (no tables, columns, or keys). Interface requirements drop protocols, timeouts, and retries. Open design questions go into one "Deferred To Design" table.
 *   **Each item written once**: Catalogues are indexes, `Light` domains use one requirement table, the traceability matrix is regenerated instead of maintained by hand, and the SRS references PRD features instead of copying them.
 *   **Rule tables**: Several checks with the same trigger and response become one requirement with one acceptance criterion per rule.
 *   **Meaning-based validation**: New checks for measurement methods of metric-based requirements (data, ground truth, matching rule, computation), minimum content of business rules by category, domain rigor conformance, and a **Premise Sweep** that finds text still stating an assumption a later decision replaced. Reports state whether each check was mechanical or semantic.
-*   **Open question answer sheet**: `OQ-Answers.md` collects every open question with options and a recommendation; you write your decisions there and the Agent applies them. You choose in Stage S0 what an empty answer means.
+*   **Open question answer sheet**: `OQ-Answers.md` collects every open question with options and a recommendation; you write your decisions there and the Agent applies them. You choose during Project Setup what an empty answer means.
 *   **Deprecated Items register**: Retired items leave the document body and are listed as one row each; their IDs are never reused.
 
 > [!IMPORTANT]
@@ -87,9 +90,9 @@ After `npx requirements-documentation-kit`, your project looks like this. Paths 
 ├── RDK/                            # Installed by npx
 │   ├── Agent/                      # AI Agent instructions & workflows
 │   │   ├── 01-Core/                # Core contracts, run modes, interaction rules, project profiles
-│   │   ├── 02-Discovery/           # Idea intake, interview question bank, BRS/StRS/BRD/PRD rules (S0-S2)
-│   │   ├── 03-SRS/                 # SRS tailoring, writing, validation, change control, traceability (S3-S5)
-│   │   ├── 04-Delivery/            # Optional backlog & release plan rules (S6)
+│   │   ├── 02-Discovery/           # Idea intake, interview question bank, BRS/StRS/BRD/PRD rules (Project Setup to Users & Product)
+│   │   ├── 03-SRS/                 # SRS tailoring, writing, validation, change control, traceability (SRS Outline to Review & Baseline)
+│   │   ├── 04-Delivery/            # Optional backlog & release plan rules (Delivery Planning)
 │   │   └── AGENTS.md               # Master Agent Directive (System Instruction)
 │   ├── Context/                    # Inputs and templates
 │   │   ├── Context.md.example      # Structured Idea Intake form
@@ -133,14 +136,14 @@ After `npx requirements-documentation-kit`, your project looks like this. Paths 
 
 ```mermaid
 graph LR
-    A[Idea / Context.md] --> S0[S0 Intake<br/>profile, documents, save location]
-    S0 -->|gate| S1[S1 Business<br/>BRS / BRD]
-    S1 -->|gate| S2[S2 Users & Product<br/>StRS / PRD]
+    A[Idea / Context.md] --> S0[S0 Project Setup<br/>profile, documents, save location]
+    S0 -->|gate| S1[S1 Business Documents<br/>BRS / BRD]
+    S1 -->|gate| S2[S2 Users & Product Documents<br/>StRS / PRD]
     S2 -->|gate| S3[S3 SRS Outline<br/>domain rigor, writing mode]
     S3 -->|gate| S4[S4 SRS Writing]
-    S4 --> S5[S5 Validation & Baseline]
+    S4 --> S5[S5 SRS Review & Baseline]
     S5 -->|findings| S4
-    S5 -->|approved| S6[S6 Delivery - optional<br/>Backlog / Release Plan]
+    S5 -->|approved| S6[S6 Delivery Planning - optional<br/>Backlog / Release Plan]
 ```
 
 Each gate is confirmed by you (or the approver for your profile). The Agent asks questions at every stage when something is unclear.
@@ -159,7 +162,7 @@ Recommendations only: the Agent asks you to confirm or change the set.
 
 The **Tier** (0 MVP, 1 small, 2 medium, 3 large or regulated) decides which SRS sections exist. It is judged on several factors together: users, features, how complex the features are, external services, platforms, and regulation.
 
-**Domain Rigor** decides how deeply each requirement domain is written. In Stage S3 the Agent checks every domain for eight complexity drivers (rule logic, state lifecycles, layered access, sensitive data, regulatory duties, serious or irreversible consequences, uncertain or AI-based behavior, many input combinations) and recommends a level; you confirm it.
+**Domain Rigor** decides how deeply each requirement domain is written. In the SRS Outline step the Agent checks every domain for eight complexity drivers (rule logic, state lifecycles, layered access, sensitive data, regulatory duties, serious or irreversible consequences, uncertain or AI-based behavior, many input combinations) and recommends a level; you confirm it.
 
 | Level | Typical Domain | How It Is Written |
 | :--- | :--- | :--- |
@@ -171,8 +174,8 @@ One product can mix all three levels. If you are unsure of any setting, the Agen
 
 ### The 7 Run Modes
 
-0.  **Discovery Mode**: Guided interview that turns the idea into the business and product documents you chose (Stages S0-S2). Default for new projects.
-1.  **Draft / Outline Mode**: Generates the SRS skeleton tailored to profile and tier, proposes the rigor level of each domain, asks whether S4 runs Incremental or Full Generation, then waits for confirmation.
+0.  **Discovery Mode**: Guided interview that turns the idea into the business and product documents you chose (Project Setup, Business Documents, Users & Product Documents). Default for new projects.
+1.  **Draft / Outline Mode**: Generates the SRS skeleton tailored to profile and tier, proposes the rigor level of each domain, asks whether SRS Writing runs Incremental or Full Generation, then waits for confirmation.
 2.  **Incremental Mode (Default once an SRS exists)**: Writes or edits the SRS one section or domain at a time, with a review after each.
 3.  **Audit / Validation Mode**: Read-only quality checks; produces reports without changing documents.
 4.  **Change Request / Patch Mode**: Localized edits after impact analysis and a Premise Sweep; formality depends on the profile.
@@ -233,7 +236,7 @@ Each item is tracked using a unique identifier: `<TYPE>-<DOMAIN>-<NNN>`
     *   *Resume*: `"Continue project LibraryHub"`
     *   *Answer open questions*: `"I filled OQ-Answers.md for LibraryHub, apply it"`
     *   *Audit*: `"Validate project LibraryHub and create a validation report"`
-3.  **Answer, review, approve**: Answer the Agent's questions (in the conversation or in `OQ-Answers.md`), confirm the rigor level of each domain in Stage S3, review each document at its gate, and approve explicitly (for example, `"Approve BRD v0.3"`).
+3.  **Answer, review, approve**: Answer the Agent's questions (in the conversation or in `OQ-Answers.md`), confirm the rigor level of each domain in the SRS Outline step, review each document at its gate, and approve explicitly (for example, `"Approve BRD v0.3"`).
 
 See [`User/Guide.md`](User/Guide.md) for profiles, tiers, domain rigor, language options, and more prompts.
 

@@ -6,6 +6,7 @@
 [![Syntax: EARS](https://img.shields.io/badge/Syntax-EARS-orange?style=for-the-badge)](https://ears.requirements.org/)
 [![Collaborative: Agent-User](https://img.shields.io/badge/Workflow-Agent--User-brightgreen?style=for-the-badge)]()
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
+[![Agensi: Requirements Documentation Kit](https://img.shields.io/badge/Agensi-Requirements%20Documentation%20Kit-5B6CFF?style=for-the-badge&logo=data%3Aimage%2Fpng%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAEqUlEQVR42u1WW29UVRT%2B1t7n9Mx0Wtrh0qQhgFEEM9FEok9iUhQlJhpjhJPaKqXae0vBxgfjgx5OIi8aTBCKMlCQS1U62hCVmKAmrQ%2F%2BA0u8E29AFdrpXM%2Bcs%2FfyoUzFMsXGaHzp97j3%2BfbZa63vW2sDC1jAAv5nUKlFx2ExNlZ6LxYDuy7pUnu2zbLU%2BngMNLILioj437k2c4nLMf2To4zZkbsuabs5dYdVbnbrQHsgUximgmDNSkgrlfLOniYaBlgA05lwHEe4LunNrem2ciu8zgR8aWjSClDksWYKODm598SJ5T9Of%2BvqEiVgsu2EiMVs%2Fu5S%2BuNA8xcM6xuhywzTLIBIsiId9v1spy7jzYl91eedXdN81yW9bXt2vRdgv0Hh10MSClIh8EBSwi%2BQt46VvuXkG5WP2zbLRILUnPVr35nr6urzj86Vsi1dyab6zuTb05wh6Tgs4DiitSf7adt2%2F4G5eI1dyeFnerJPzNYKTZeUiYi4oX1q6SJhflRmhrZcvIgL0SjExAQ0AIyPg9auBcXj5De1TZ5RRAcG41VnAKCxdarNFGrDsXj0SdvmMgAzEUajELW1UN9euXyb0KEBMxfZNDCANBEAEJNtsyz%2BqGpZ6hAgzh0%2BUPFqXR0bo6MUlHKHsTh5F5HYVy1yG5WqqMqH9IdUZtZnzlvfDw1Bz1a747DhuhQ0dmRekQZZNy8N940BBsagZjTwSMMvSxdHy93jB6I981HvlpbJF4Ige7ZiUfkyZrVqcP%2BSg%2FPhNfX8dtTIfbXjyJF7UwBAHX1BE5GO5NizuGByWBqCBKyJyeTgqbeW%2FARmwtWI6rb9EFpdu6I9JGREBPCFUJbPYGKdF6YW%2BZz6%2BtBrkQ%2BmLUlcdNWOHd7t4UjZo1n2C1rDZBIEITX7KmP4OqiFDsBMkhie7weGZiEymTzN9slNAPKpgNgMyNCapYQONEBSQDBCnk%2Bhv8a7CwAwlS9QIJXwOBCaQgWlAkvIgJCHmDm%2Bvjm7gg3VNnS48qX5pLKh7fftBS%2F3uSXNGi1Dy949XP3OfHhP9yZ3m156dzy%2BPAsAdNUSEjEgfCl9Skl5erA%2FfLyubkSOjt53nQhHALFqPB0TxANVpnpwMo9qZmM4FKp4rDaKX10XCigtwubn0s9LpddM3VPZji8hZ0RYrFVL96XVOR05eSUV2ZT7eSRbU7OBYzHMHHbhAmQ8Tn7rs6n3BfNgfO%2BiYQDY2p7pZcKdJw9GWtrb2ayt%2FdOGI4CoGQNHoxPLC2bZUASRh%2Fv76XLR%2Btc1oubOnNvS6e2ZM%2FU9mc1be1PvFTm2PSTrHDaaerOfNXZk18%2FFa%2B1Nn2juznSUbETXtuKVK9eEJnO3fsKGdVwF%2FnmShql8xcIAK8CkwH8xb%2FLWxL7Kc45zTSvu8TcEgd7NWrys4MEki5XyRCGQXtiUd0tL33%2BsP%2FSQbbNIJEgD05m9ZhgRx2LMrkuZp7qTfVIbDYHGSlaBISAQ%2BNAkhaXyek%2FizfIxgKk4lq%2BWcKR%2BW%2BGYWS42Cli%2BICHARIKEUoLKsz52AiiW9EZjeT5j9T8ax8VM3OhBAiRQcpqBeK4Hyd89ZBawgAX8r%2FgDnl5SPQFA%2FyoAAAAASUVORK5CYII%3D)](https://www.agensi.io/skills/requirements-documentation-kit)
 
 ### Bắt Đầu Nhanh
 
@@ -15,6 +16,8 @@ Cài bộ công cụ vào thư mục `RDK/` trong dự án của bạn:
 npx requirements-documentation-kit
 ```
 
+Skill cũng có trên [Agensi](https://www.agensi.io/skills/requirements-documentation-kit): Agent của bạn có thể tải skill từ đó thay vì chép các file skill. Bạn vẫn cần chạy lệnh `npx` ở trên để cài bộ công cụ.
+
 Sau đó dùng các lệnh sau trong Agent (Claude Code và Antigravity dùng `/rdk...`; Codex dùng `$rdk...`):
 
 | Lệnh | Chức Năng |
@@ -23,7 +26,7 @@ Sau đó dùng các lệnh sau trong Agent (Claude Code và Antigravity dùng `/
 | `/rdk-status` | Báo cáo chỉ đọc: cấu hình, stage hiện tại, trạng thái tài liệu, câu hỏi mở, bước tiếp theo. |
 | `/rdk-validate` | Kiểm tra tài liệu mà không sửa và ghi báo cáo validation. |
 | `/rdk-change` | Thay đổi requirement đã có qua change request, kèm phân tích ảnh hưởng. |
-| `/rdk-delivery` | Tạo Product Backlog và/hoặc Release Plan (tùy chọn, Stage S6). |
+| `/rdk-delivery` | Tạo Product Backlog và/hoặc Release Plan (tùy chọn, bước Lập kế hoạch triển khai). |
 
 ---
 
@@ -46,12 +49,12 @@ Kit chỉ làm **phân tích yêu cầu**. Kit không tạo wireframe, API contr
 
 ## Có Gì Mới Ở Bản 2.0
 
-*   **Domain Rigor**: Ở bước S3, mỗi domain yêu cầu (ví dụ `AUTH`, `PAY`, `RISK`) được đặt một mức `Light`, `Standard` hoặc `Strict` dựa trên tám yếu tố phức tạp. Domain đơn giản được viết gọn; domain có công thức, phân quyền hay nghĩa vụ pháp lý được đặc tả đầy đủ. Độ sâu không bao giờ bị giới hạn theo số trang, số người hay thời gian.
+*   **Domain Rigor**: Ở bước Khung SRS, mỗi domain yêu cầu (ví dụ `AUTH`, `PAY`, `RISK`) được đặt một mức `Light`, `Standard` hoặc `Strict` dựa trên tám yếu tố phức tạp. Domain đơn giản được viết gọn; domain có công thức, phân quyền hay nghĩa vụ pháp lý được đặc tả đầy đủ. Độ sâu không bao giờ bị giới hạn theo số trang, số người hay thời gian.
 *   **Yêu cầu, không phải thiết kế**: Mô hình dữ liệu trong SRS dừng ở mức khái niệm và logic (không có bảng, cột, khóa). Yêu cầu giao tiếp bỏ protocol, timeout, retry. Các câu hỏi để dành cho thiết kế được gom vào một bảng "Deferred To Design".
 *   **Mỗi nội dung chỉ viết một lần**: Catalogue chỉ là chỉ mục, domain `Light` dùng một bảng yêu cầu, ma trận truy vết được sinh lại thay vì sửa tay, và SRS tham chiếu feature của PRD thay vì chép lại.
 *   **Bảng luật**: Nhiều kiểm tra có cùng điều kiện kích hoạt và cùng cách phản hồi được gộp thành một yêu cầu, mỗi luật là một tiêu chí nghiệm thu.
 *   **Kiểm tra theo nghĩa**: Thêm các kiểm tra về phương pháp đo của yêu cầu có chỉ số (dữ liệu, chuẩn đúng, luật so khớp, cách tính), nội dung tối thiểu của business rule theo loại, mức độ đúng với rigor của domain, và **Premise Sweep** để tìm những chỗ còn diễn đạt một giả định đã bị quyết định sau thay thế. Báo cáo ghi rõ mỗi kiểm tra là kiểm tra máy móc hay kiểm tra theo nghĩa.
-*   **Phiếu trả lời câu hỏi mở**: `OQ-Answers.md` gom mọi câu hỏi mở kèm lựa chọn và đề xuất; bạn ghi quyết định vào đó và Agent áp dụng. Ở bước S0 bạn chọn cách hiểu khi để trống câu trả lời.
+*   **Phiếu trả lời câu hỏi mở**: `OQ-Answers.md` gom mọi câu hỏi mở kèm lựa chọn và đề xuất; bạn ghi quyết định vào đó và Agent áp dụng. Ở bước Thiết lập dự án bạn chọn cách hiểu khi để trống câu trả lời.
 *   **Sổ Deprecated Items**: Mục bị loại bỏ được rút khỏi thân tài liệu và ghi thành một dòng trong sổ; ID không bao giờ được dùng lại.
 
 > [!IMPORTANT]
@@ -87,9 +90,9 @@ Sau khi chạy `npx requirements-documentation-kit`, dự án của bạn có d�
 ├── RDK/                            # Được cài bởi npx
 │   ├── Agent/                      # Hướng dẫn & quy trình cho AI Agent
 │   │   ├── 01-Core/                # Quy tắc cốt lõi, chế độ vận hành, tương tác, project profile
-│   │   ├── 02-Discovery/           # Tiếp nhận ý tưởng, bộ câu hỏi phỏng vấn, quy tắc BRS/StRS/BRD/PRD (S0-S2)
-│   │   ├── 03-SRS/                 # Điều chỉnh, viết, xác thực SRS, kiểm soát thay đổi, truy vết (S3-S5)
-│   │   ├── 04-Delivery/            # Quy tắc backlog & release plan, tùy chọn (S6)
+│   │   ├── 02-Discovery/           # Tiếp nhận ý tưởng, bộ câu hỏi phỏng vấn, quy tắc BRS/StRS/BRD/PRD (từ Thiết lập dự án đến Người dùng & sản phẩm)
+│   │   ├── 03-SRS/                 # Điều chỉnh, viết, xác thực SRS, kiểm soát thay đổi, truy vết (từ Khung SRS đến Rà soát & chốt SRS)
+│   │   ├── 04-Delivery/            # Quy tắc backlog & release plan, tùy chọn (Lập kế hoạch triển khai)
 │   │   └── AGENTS.md               # Chỉ thị Master Agent (System Instruction)
 │   ├── Context/                    # Đầu vào và biểu mẫu
 │   │   ├── Context.md.example      # Mẫu tiếp nhận ý tưởng có cấu trúc
@@ -133,14 +136,14 @@ Sau khi chạy `npx requirements-documentation-kit`, dự án của bạn có d�
 
 ```mermaid
 graph LR
-    A[Ý tưởng / Context.md] --> S0[S0 Tiếp nhận<br/>profile, tài liệu, nơi lưu]
-    S0 -->|gate| S1[S1 Nghiệp vụ<br/>BRS / BRD]
-    S1 -->|gate| S2[S2 Người dùng & Sản phẩm<br/>StRS / PRD]
+    A[Ý tưởng / Context.md] --> S0[S0 Thiết lập dự án<br/>profile, tài liệu, nơi lưu]
+    S0 -->|gate| S1[S1 Tài liệu nghiệp vụ<br/>BRS / BRD]
+    S1 -->|gate| S2[S2 Tài liệu người dùng & sản phẩm<br/>StRS / PRD]
     S2 -->|gate| S3[S3 Khung SRS<br/>domain rigor, cách viết]
     S3 -->|gate| S4[S4 Viết SRS]
-    S4 --> S5[S5 Xác thực & Baseline]
+    S4 --> S5[S5 Rà soát & chốt SRS]
     S5 -->|lỗi cần sửa| S4
-    S5 -->|phê duyệt| S6[S6 Triển khai - tùy chọn<br/>Backlog / Release Plan]
+    S5 -->|phê duyệt| S6[S6 Lập kế hoạch triển khai - tùy chọn<br/>Backlog / Release Plan]
 ```
 
 Mỗi cổng (gate) do bạn hoặc người phê duyệt của profile xác nhận. Ở mọi bước, Agent sẽ hỏi khi có điều chưa rõ.
@@ -159,7 +162,7 @@ Mỗi cổng (gate) do bạn hoặc người phê duyệt của profile xác nh�
 
 **Tier** (0 MVP, 1 nhỏ, 2 trung bình, 3 lớn hoặc có ràng buộc pháp lý) quyết định SRS có những phần nào. Tier được xét trên nhiều yếu tố cùng lúc: người dùng, số feature, độ phức tạp của feature, dịch vụ bên ngoài, nền tảng và pháp lý.
 
-**Domain Rigor** quyết định mỗi domain yêu cầu được viết sâu đến đâu. Ở bước S3, Agent kiểm tra từng domain theo tám yếu tố phức tạp (logic quy tắc, vòng đời trạng thái, phân quyền nhiều tầng, dữ liệu nhạy cảm, nghĩa vụ pháp lý, hậu quả nghiêm trọng hoặc không đảo ngược được, hành vi không chắc chắn hoặc dựa trên AI, nhiều tổ hợp đầu vào) rồi đề xuất một mức; bạn xác nhận.
+**Domain Rigor** quyết định mỗi domain yêu cầu được viết sâu đến đâu. Ở bước Khung SRS, Agent kiểm tra từng domain theo tám yếu tố phức tạp (logic quy tắc, vòng đời trạng thái, phân quyền nhiều tầng, dữ liệu nhạy cảm, nghĩa vụ pháp lý, hậu quả nghiêm trọng hoặc không đảo ngược được, hành vi không chắc chắn hoặc dựa trên AI, nhiều tổ hợp đầu vào) rồi đề xuất một mức; bạn xác nhận.
 
 | Mức | Domain điển hình | Cách viết |
 | :--- | :--- | :--- |
@@ -171,8 +174,8 @@ Một sản phẩm có thể có cả ba mức. Nếu bạn chưa chắc về th
 
 ### 7 Chế Độ Vận Hành
 
-0.  **Discovery Mode (Khám phá)**: Phỏng vấn có hướng dẫn để biến ý tưởng thành các tài liệu nghiệp vụ và sản phẩm bạn đã chọn (bước S0-S2). Là chế độ mặc định khi bắt đầu dự án mới.
-1.  **Draft / Outline Mode (Phác thảo)**: Tạo khung SRS theo profile và tier, đề xuất mức rigor cho từng domain, hỏi bước S4 chạy Incremental hay Full Generation, rồi chờ bạn xác nhận.
+0.  **Discovery Mode (Khám phá)**: Phỏng vấn có hướng dẫn để biến ý tưởng thành các tài liệu nghiệp vụ và sản phẩm bạn đã chọn (các bước Thiết lập dự án, Tài liệu nghiệp vụ, Tài liệu người dùng & sản phẩm). Là chế độ mặc định khi bắt đầu dự án mới.
+1.  **Draft / Outline Mode (Phác thảo)**: Tạo khung SRS theo profile và tier, đề xuất mức rigor cho từng domain, hỏi bước Viết SRS chạy Incremental hay Full Generation, rồi chờ bạn xác nhận.
 2.  **Incremental Mode (Viết tăng dần, mặc định khi đã có SRS)**: Viết hoặc sửa SRS từng phần hoặc từng domain, duyệt sau mỗi phần.
 3.  **Audit / Validation Mode (Kiểm tra)**: Chỉ đọc; kiểm tra chất lượng và tạo báo cáo mà không sửa tài liệu.
 4.  **Change Request / Patch Mode (Thay đổi)**: Sửa cục bộ sau khi phân tích tác động và Premise Sweep. Mức độ chặt chẽ tùy theo profile.
@@ -235,7 +238,7 @@ Mỗi mục được theo dõi bằng mã duy nhất: `<TYPE>-<DOMAIN>-<NNN>`
     *   *Làm tiếp*: `"Continue project LibraryHub"`
     *   *Trả lời câu hỏi mở*: `"Tôi đã điền OQ-Answers.md của LibraryHub, hãy áp dụng"`
     *   *Kiểm tra*: `"Validate project LibraryHub and create a validation report"`
-3.  **Trả lời, rà soát, phê duyệt**: Trả lời câu hỏi của Agent (trong cuộc trò chuyện hoặc trong `OQ-Answers.md`), xác nhận mức rigor của từng domain ở bước S3, rà soát từng tài liệu ở mỗi cổng, và phê duyệt một cách rõ ràng (ví dụ: `"Approve BRD v0.3"`).
+3.  **Trả lời, rà soát, phê duyệt**: Trả lời câu hỏi của Agent (trong cuộc trò chuyện hoặc trong `OQ-Answers.md`), xác nhận mức rigor của từng domain ở bước Khung SRS, rà soát từng tài liệu ở mỗi cổng, và phê duyệt một cách rõ ràng (ví dụ: `"Approve BRD v0.3"`).
 
 Xem [`User/Guide.md`](User/Guide.md) để biết thêm về profile, tier, domain rigor, ngôn ngữ và các câu lệnh mẫu khác.
 

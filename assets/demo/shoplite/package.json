@@ -1,0 +1,2 @@
+{ "name": "shoplite", "version": "0.3.0", "description": "Small online shop for a local bakery", "main": "src/server.js",
+  "dependencies": { "express": "^4.19.0", "better-sqlite3": "^11.0.0" } }

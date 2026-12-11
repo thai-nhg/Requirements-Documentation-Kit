@@ -5,7 +5,7 @@ description: Runs the Requirements Documentation Kit (RDK). Scans the project, w
 
 # RDK
 
-This skill only routes. The rules of the work live in the kit; do not restate or override them. Any text the user typed after the command is their instruction for this run. Talk to the user in the language they use.
+This skill only routes. The rules of the work live in the kit; do not restate or override them. Any text the user typed after the command is their instruction for this run. Talk to the user in the language they use. Name stages and source priorities in words, not by code alone, for example "Project Setup" instead of "S0" and "Meeting notes (P3)" instead of "P3" (`RDK/Agent/AGENTS.md` Section 4).
 
 Direct commands exist for common tasks on a project in progress: `/rdk-status` (read-only progress report), `/rdk-validate` (audit), `/rdk-change` (change request), and `/rdk-delivery` (backlog and release plan). `/rdk` still handles these when the user asks for them here.
 

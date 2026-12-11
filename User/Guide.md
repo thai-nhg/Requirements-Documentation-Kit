@@ -40,24 +40,24 @@ The kit is not a verbatim copy of any standard and is not a certification claim.
 ## 2. The Pipeline
 
 ```text
-S0 Intake -> S1 Business -> S2 Stakeholder & Product -> S3 SRS Outline -> S4 SRS Incremental -> S5 Validation & Baseline -> S6 Delivery (optional)
+Project Setup -> Business Documents -> Users & Product Documents -> SRS Outline -> SRS Writing -> SRS Review & Baseline -> Delivery Planning (optional)
 ```
 
 | Stage | What Happens | Documents |
 |---|---|---|
-| S0 Intake | You describe the idea; the Agent asks for the project profile, tier, language, approver, how to read empty answers in the question sheet, which documents you need, and where to save them. | `00-Project-State.md` |
-| S1 Business | The Agent interviews you about the problem, goals, success criteria, scope, business rules, and constraints (plus business case and transition for a BRD). | `01-BRS.md` and/or `01-BRD.md` |
-| S2 Stakeholder & Product | The Agent interviews you about users, their needs, and the product's features (plus user stories and release criteria for a Standard PRD). | `02-StRS.md` and/or `02-PRD.md` |
-| S3 SRS Outline | The Agent proposes the SRS structure for your profile and tier, the rigor level of each requirement domain, and asks how S4 should run. | `03-SRS.md` |
-| S4 SRS Incremental | The Agent writes the SRS, either one section at a time with a review after each (Incremental), or all remaining sections with one review at the end (Full Generation). You choose. | `03-SRS.md` |
-| S5 Validation & Baseline | The Agent audits the SRS; you fix findings and baseline it. | `Reports/` |
-| S6 Delivery (optional) | The Agent builds an ordered backlog and/or a release plan, using only dates and estimates you provide. | `04-Backlog.md`, `04-Release-Plan.md` |
+| Project Setup | You describe the idea; the Agent asks for the project profile, tier, language, approver, how to read empty answers in the question sheet, which documents you need, and where to save them. | `00-Project-State.md` |
+| Business Documents | The Agent interviews you about the problem, goals, success criteria, scope, business rules, and constraints (plus business case and transition for a BRD). | `01-BRS.md` and/or `01-BRD.md` |
+| Users & Product Documents | The Agent interviews you about users, their needs, and the product's features (plus user stories and release criteria for a Standard PRD). | `02-StRS.md` and/or `02-PRD.md` |
+| SRS Outline | The Agent proposes the SRS structure for your profile and tier, the rigor level of each requirement domain, and asks how SRS Writing should run. | `03-SRS.md` |
+| SRS Writing | The Agent writes the SRS, either one section at a time with a review after each (Incremental), or all remaining sections with one review at the end (Full Generation). You choose. | `03-SRS.md` |
+| SRS Review & Baseline | The Agent audits the SRS; you fix findings and baseline it. | `Reports/` |
+| Delivery Planning (optional) | The Agent builds an ordered backlog and/or a release plan, using only dates and estimates you provide. | `04-Backlog.md`, `04-Release-Plan.md` |
 
-Every stage ends with a **gate**: the Agent summarizes what was produced and asks you (or the approver) to continue. Stages for documents you did not choose are skipped. If you already have enough material for an SRS, you can ask to skip S1 and S2; the Agent records that decision.
+Every stage ends with a **gate**: the Agent summarizes what was produced and asks you (or the approver) to continue. Stages for documents you did not choose are skipped. If you already have enough material for an SRS, you can ask to skip Business Documents and Users & Product Documents; the Agent records that decision.
 
 ## 3. Choosing Your Documents
 
-In Stage S0 the Agent asks which documents you need and recommends a set. You decide.
+During Project Setup the Agent asks which documents you need and recommends a set. You decide.
 
 | Layer | ISO Option | Industry Option | Main Difference |
 |---|---|---|---|
@@ -83,7 +83,7 @@ The Agent first asks what the PRD covers (whole product, one release, or one fea
 - Any "yes" → **Standard PRD** (adds user stories with acceptance criteria, release criteria, milestones, and feature details where a feature needs more than its list row).
 - All "no" → **Lean PRD** (problem, goals, non-goals, personas, scenarios, features, assumptions, risks).
 
-A backlog or release plan you ask for becomes its own document in Stage S6.
+A backlog or release plan you ask for becomes its own document in Delivery Planning.
 
 ### 3.2 Where Your Documents Are Saved
 
@@ -120,7 +120,7 @@ The Tier is judged on all these factors together: a product with few features st
 
 **Domain Rigor** (how complex each requirement domain is; decides how deeply it is written):
 
-In Stage S3 the Agent groups requirements into domains (for example `AUTH`, `PAY`, `RISK`) and checks each domain for eight complexity drivers: rule logic (formulas, scoring, eligibility), state lifecycles, layered access or data isolation, sensitive data, regulatory obligations, serious or irreversible consequences, uncertain or AI-based behavior, and many input combinations.
+In the SRS Outline step the Agent groups requirements into domains (for example `AUTH`, `PAY`, `RISK`) and checks each domain for eight complexity drivers: rule logic (formulas, scoring, eligibility), state lifecycles, layered access or data isolation, sensitive data, regulatory obligations, serious or irreversible consequences, uncertain or AI-based behavior, and many input combinations.
 
 | Level | Typical Domain | How It Is Written |
 |---|---|---|
@@ -148,7 +148,7 @@ Questions come in batches of 3 to 5, with options and a recommendation. You can 
 
 Every open question is also collected in one file, `OQ-Answers.md`, next to your documents. Each entry shows the question, why it is asked, which items it affects, the options, and the Agent's recommendation, with an empty **Decision** field for you. Answer at your own pace, edit a question or a recommendation if you want, then tell the Agent the sheet is filled. The Agent shows how it will apply each answer, asks about unclear ones, applies the rest, and moves them to `Applied Answers`. The questions also stay in the Open Questions table of each document, which remains the record.
 
-In Stage S0 you choose what an empty **Decision** means: `unanswered` (default; the question stays open) or `accept-recommendation` (the recommendation is applied).
+During Project Setup you choose what an empty **Decision** means: `unanswered` (default; the question stays open) or `accept-recommendation` (the recommendation is applied).
 
 You control assumptions with the **Assumption Policy**:
 
@@ -296,7 +296,7 @@ Before baselining an SRS, check that:
 
 ## 15. Where To Put Output
 
-All generated documents, reports, traceability matrices, change requests, and the question sheet `OQ-Answers.md` are written to the save location you confirmed in Stage S0 (default `ProjectDocuments/<ProjectName>/`). The `Agent/`, `Context/`, and `User/` directories are operating material. They should be changed only when maintaining the kit itself.
+All generated documents, reports, traceability matrices, change requests, and the question sheet `OQ-Answers.md` are written to the save location you confirmed during Project Setup (default `ProjectDocuments/<ProjectName>/`). The `Agent/`, `Context/`, and `User/` directories are operating material. They should be changed only when maintaining the kit itself.
 
 Projects created with an earlier kit version may live in `Project/<ProjectName>/`. The Agent asks whether to keep or move them.
 

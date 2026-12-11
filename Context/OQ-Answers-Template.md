@@ -20,7 +20,7 @@ This sheet lists every open question of the project in one place so you can answ
 
 ## Open Questions
 
-### Blocking Stage `<S1 / S2 / S3 / S4 / S5 / S6 / Not blocking>`
+### Blocks Step `<Business Documents / Users & Product Documents / SRS Outline / SRS Writing / SRS Review & Baseline / Delivery Planning / Not blocking>`
 
 #### OQ-GEN-001 `<Short topic>`
 

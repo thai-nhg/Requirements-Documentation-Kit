@@ -5,7 +5,7 @@ description: Shows where a Requirements Documentation Kit (RDK) project stands, 
 
 # RDK Status
 
-This skill is read-only: write, edit, or move nothing. It only reports. Any text the user typed after the command narrows the report. Talk to the user in the language they use.
+This skill is read-only: write, edit, or move nothing. It only reports. Any text the user typed after the command narrows the report. Talk to the user in the language they use. Name stages and source priorities in words, not by code alone, for example "Project Setup" instead of "S0" and "Meeting notes (P3)" instead of "P3" (`RDK/Agent/AGENTS.md` Section 4).
 
 ## Step 1: Find The Kit And The Project
 
