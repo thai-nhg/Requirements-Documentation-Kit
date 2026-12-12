@@ -8,6 +8,12 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
 [![Agensi: Requirements Documentation Kit](https://img.shields.io/badge/Agensi-Requirements%20Documentation%20Kit-5B6CFF?style=for-the-badge&logo=data%3Aimage%2Fpng%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAEqUlEQVR42u1WW29UVRT%2B1t7n9Mx0Wtrh0qQhgFEEM9FEok9iUhQlJhpjhJPaKqXae0vBxgfjgx5OIi8aTBCKMlCQS1U62hCVmKAmrQ%2F%2BA0u8E29AFdrpXM%2Bcs%2FfyoUzFMsXGaHzp97j3%2BfbZa63vW2sDC1jAAv5nUKlFx2ExNlZ6LxYDuy7pUnu2zbLU%2BngMNLILioj437k2c4nLMf2To4zZkbsuabs5dYdVbnbrQHsgUximgmDNSkgrlfLOniYaBlgA05lwHEe4LunNrem2ciu8zgR8aWjSClDksWYKODm598SJ5T9Of%2BvqEiVgsu2EiMVs%2Fu5S%2BuNA8xcM6xuhywzTLIBIsiId9v1spy7jzYl91eedXdN81yW9bXt2vRdgv0Hh10MSClIh8EBSwi%2BQt46VvuXkG5WP2zbLRILUnPVr35nr6urzj86Vsi1dyab6zuTb05wh6Tgs4DiitSf7adt2%2F4G5eI1dyeFnerJPzNYKTZeUiYi4oX1q6SJhflRmhrZcvIgL0SjExAQ0AIyPg9auBcXj5De1TZ5RRAcG41VnAKCxdarNFGrDsXj0SdvmMgAzEUajELW1UN9euXyb0KEBMxfZNDCANBEAEJNtsyz%2BqGpZ6hAgzh0%2BUPFqXR0bo6MUlHKHsTh5F5HYVy1yG5WqqMqH9IdUZtZnzlvfDw1Bz1a747DhuhQ0dmRekQZZNy8N940BBsagZjTwSMMvSxdHy93jB6I981HvlpbJF4Ige7ZiUfkyZrVqcP%2BSg%2FPhNfX8dtTIfbXjyJF7UwBAHX1BE5GO5NizuGByWBqCBKyJyeTgqbeW%2FARmwtWI6rb9EFpdu6I9JGREBPCFUJbPYGKdF6YW%2BZz6%2BtBrkQ%2BmLUlcdNWOHd7t4UjZo1n2C1rDZBIEITX7KmP4OqiFDsBMkhie7weGZiEymTzN9slNAPKpgNgMyNCapYQONEBSQDBCnk%2Bhv8a7CwAwlS9QIJXwOBCaQgWlAkvIgJCHmDm%2Bvjm7gg3VNnS48qX5pLKh7fftBS%2F3uSXNGi1Dy949XP3OfHhP9yZ3m156dzy%2BPAsAdNUSEjEgfCl9Skl5erA%2FfLyubkSOjt53nQhHALFqPB0TxANVpnpwMo9qZmM4FKp4rDaKX10XCigtwubn0s9LpddM3VPZji8hZ0RYrFVL96XVOR05eSUV2ZT7eSRbU7OBYzHMHHbhAmQ8Tn7rs6n3BfNgfO%2BiYQDY2p7pZcKdJw9GWtrb2ayt%2FdOGI4CoGQNHoxPLC2bZUASRh%2Fv76XLR%2Btc1oubOnNvS6e2ZM%2FU9mc1be1PvFTm2PSTrHDaaerOfNXZk18%2FFa%2B1Nn2juznSUbETXtuKVK9eEJnO3fsKGdVwF%2FnmShql8xcIAK8CkwH8xb%2FLWxL7Kc45zTSvu8TcEgd7NWrys4MEki5XyRCGQXtiUd0tL33%2BsP%2FSQbbNIJEgD05m9ZhgRx2LMrkuZp7qTfVIbDYHGSlaBISAQ%2BNAkhaXyek%2FizfIxgKk4lq%2BWcKR%2BW%2BGYWS42Cli%2BICHARIKEUoLKsz52AiiW9EZjeT5j9T8ax8VM3OhBAiRQcpqBeK4Hyd89ZBawgAX8r%2FgDnl5SPQFA%2FyoAAAAASUVORK5CYII%3D)](https://www.agensi.io/skills/requirements-documentation-kit)
 
+**[Bắt Đầu Nhanh](#bắt-đầu-nhanh)** · **[Tổng Quan](#tổng-quan)** · **[Có Gì Mới](#có-gì-mới-ở-bản-20)** · **[Tính Năng](#tính-năng-nổi-bật)** · **[Cấu Trúc Thư Mục](#cấu-trúc-thư-mục)** · **[Quy Trình & Chế Độ](#quy-trình--các-chế-độ-vận-hành)** · **[Quy Ước Viết](#quy-ước-viết-yêu-cầu)** · **[Hướng Dẫn](#hướng-dẫn-bắt-đầu)**
+
+![/rdk quét một ứng dụng tiệm bánh nhỏ (ShopLite), hỏi ba câu, rồi ghi Project State, BRD và phiếu câu hỏi mở](assets/demo.gif)
+
+*`/rdk` trên một dự án mẫu: đọc biên bản họp và code, hỏi những gì nó không tự biết được, rồi viết các tài liệu đầu tiên.*
+
 ### Bắt Đầu Nhanh
 
 Cài bộ công cụ vào thư mục `RDK/` trong dự án của bạn:
@@ -36,6 +42,10 @@ npx requirements-documentation-kit view
 ```
 
 Lệnh mở một trang chạy trên máy bạn (không đưa lên mạng, dùng được khi offline), có danh sách tài liệu, mục lục, tìm kiếm (`Ctrl K`) và các mã yêu cầu như `FR-AUTH-001` bấm được để nhảy tới chỗ định nghĩa. Trang tự cập nhật khi Agent đang ghi file.
+
+![Trình đọc hiển thị tài liệu ShopLite: Project State, BRD với khung xem nhanh mã yêu cầu, và ô tìm kiếm mở phiếu câu hỏi mở](assets/demo-panel.gif)
+
+*Chính các tài liệu ShopLite đó, xem trong trình đọc.*
 
 Để kiểm tra tài liệu một cách tự động (ID trùng hoặc chưa được định nghĩa, tham chiếu tới mục đã bỏ, mục lục thiếu mục), chạy `npx requirements-documentation-kit check`. `/rdk-validate` tự chạy lệnh này trước khi rà soát.
 

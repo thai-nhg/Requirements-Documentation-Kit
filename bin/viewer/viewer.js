@@ -82,7 +82,7 @@
       .map(k => '<span>' + esc((k === 'last_updated' ? 'Updated ' : k === 'version' ? 'v' : k === 'tier' ? 'Tier ' : '') + meta[k]) + '</span>').join('');
     document.title = name + ' · ' + state.project + ' · RDK Reader';
     buildToc();
-    if (keepScroll) window.scrollTo(0, y);
+    if (keepScroll) window.scrollTo({ top: y, behavior: 'instant' });
   }
 
   function resolvePath(from, rel) {
@@ -256,7 +256,7 @@
     if (target) {
       target.scrollIntoView({ block: 'start', behavior: 'instant' });
       if (target.tagName === 'TR') { target.classList.add('flash'); setTimeout(() => target.classList.remove('flash'), 1600); }
-    } else window.scrollTo(0, 0);
+    } else window.scrollTo({ top: 0, behavior: 'instant' }); // html has scroll-behavior: smooth
   }
 
   async function selectProject(name) {
