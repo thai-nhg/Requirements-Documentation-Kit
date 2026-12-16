@@ -28,6 +28,8 @@ npx requirements-documentation-kit
 
 Also available as a skill on [Agensi](https://www.agensi.io/skills/requirements-documentation-kit): load it in your Agent from there instead of copying the skill files. You still run the `npx` command above to install the kit.
 
+The skills can also be installed with the [skills CLI](https://skills.sh): `npx skills add thai-nhg/Requirements-Documentation-Kit`. This installs only the skills, not the `RDK/` folder, so run the `npx requirements-documentation-kit` command above too.
+
 Then use these commands in your Agent (Claude Code and Antigravity use `/rdk...`; Codex uses `$rdk...`):
 
 | Command | What It Does |
