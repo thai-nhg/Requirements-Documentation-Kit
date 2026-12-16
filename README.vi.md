@@ -28,7 +28,7 @@ npx requirements-documentation-kit
 
 Skill cũng có trên [Agensi](https://www.agensi.io/skills/requirements-documentation-kit): Agent của bạn có thể tải skill từ đó thay vì chép các file skill. Bạn vẫn cần chạy lệnh `npx` ở trên để cài bộ công cụ.
 
-Có thể cài các skill bằng [skills CLI](https://skills.sh): `npx skills add thai-nhg/Requirements-Documentation-Kit`. Lệnh này chỉ cài skill, không tạo thư mục `RDK/`, nên bạn vẫn cần chạy lệnh `npx requirements-documentation-kit` ở trên.
+Có thể cài các skill bằng [skills CLI](https://skills.sh): `npx skills add thai-nhg/Requirements-Documentation-Kit`. Chạy lệnh này ở thư mục gốc project của bạn: nó chép skill vào `.agents/skills/` (liên kết cho Claude Code) và tạo `skills-lock.json`. Lệnh chỉ cài skill, không tạo thư mục `RDK/`, nên bạn vẫn cần chạy lệnh `npx requirements-documentation-kit` ở trên.
 
 Sau đó dùng các lệnh sau trong Agent (Claude Code và Antigravity dùng `/rdk...`; Codex dùng `$rdk...`):
 
