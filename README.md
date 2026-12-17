@@ -28,20 +28,20 @@ npx requirements-documentation-kit
 
 Also available as a skill on [Agensi](https://www.agensi.io/skills/requirements-documentation-kit): load it in your Agent from there instead of copying the skill files. You still run the `npx` command above to install the kit.
 
-The skills can also be installed with the [skills CLI](https://skills.sh): `npx skills add thai-nhg/Requirements-Documentation-Kit`. Run it from your project root: it copies the skills into `.agents/skills/` (linked for Claude Code) and writes `skills-lock.json`. It installs only the skills, not the `RDK/` folder, so run the `npx requirements-documentation-kit` command above too.
+The skill can also be installed with the [skills CLI](https://skills.sh): `npx skills add thai-nhg/Requirements-Documentation-Kit`. Run it from your project root: it copies the skill into `.agents/skills/` (linked for Claude Code) and writes `skills-lock.json`. It installs only the skill, not the `RDK/` folder. You can skip the `npx requirements-documentation-kit` command above: the first time you run any RDK command, the Agent runs it for you and installs the kit and the skill.
 
-Then use these commands in your Agent (Claude Code and Antigravity use `/rdk...`; Codex uses `$rdk...`):
+Then use these commands in your Agent (Claude Code and Antigravity use `/rdk`; Codex uses `$rdk`). It is one skill: the word after `rdk` picks the task:
 
 | Command | What It Does |
 | :--- | :--- |
 | `/rdk` | Scans the project, works out its state, and runs the pipeline from where it stands. |
-| `/rdk-status` | Read-only report: settings, current stage, document statuses, open questions, next step. |
-| `/rdk-validate` | Audits the documents without changing them and writes a validation report. |
-| `/rdk-change` | Changes existing requirements through a change request with impact analysis. |
-| `/rdk-delivery` | Builds the optional Product Backlog and/or Release Plan (Delivery Planning). |
-| `/rdk-view` | Opens the documents in a local browser page for reading (see below). |
+| `/rdk status` | Read-only report: settings, current stage, document statuses, open questions, next step. |
+| `/rdk validate` | Audits the documents without changing them and writes a validation report. |
+| `/rdk change` | Changes existing requirements through a change request with impact analysis. |
+| `/rdk delivery` | Builds the optional Product Backlog and/or Release Plan (Delivery Planning). |
+| `/rdk view` | Opens the documents in a local browser page for reading (see below). |
 
-To read the documents in your browser instead of as raw Markdown, use `/rdk-view` in your Agent, or run this from your project folder:
+To read the documents in your browser instead of as raw Markdown, use `/rdk view` in your Agent, or run this from your project folder:
 
 ```bash
 npx requirements-documentation-kit view
@@ -53,7 +53,7 @@ It opens a local page (only on your machine, works offline) with a sidebar of do
 
 *The same ShopLite documents in the reader.*
 
-To check the documents mechanically (duplicate or undefined IDs, references to deprecated items, tables of contents that miss a section), run `npx requirements-documentation-kit check`. `/rdk-validate` runs it for you before its own review.
+To check the documents mechanically (duplicate or undefined IDs, references to deprecated items, tables of contents that miss a section), run `npx requirements-documentation-kit check`. `/rdk validate` runs it for you before its own review.
 
 **Updating.** The kit keeps itself current: once a day, the first RDK command you run checks npm and updates `RDK/` and the skills when a new version exists. Your documents are never touched, and any kit file that is replaced is saved in `RDK/.backup/`. To update right away, run `npx requirements-documentation-kit@latest update`.
 

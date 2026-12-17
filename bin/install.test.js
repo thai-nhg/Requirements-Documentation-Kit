@@ -53,3 +53,23 @@ test('install, then update: backs up changed and dropped kit files, never touche
 
   fs.rmSync(tmp, { recursive: true, force: true });
 });
+
+test('update from several skills to one removes the dropped skills, their folders and their links', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'rdk-skills-'));
+  const kit = path.join(tmp, 'kit'), cwd = path.join(tmp, 'project');
+  fs.mkdirSync(cwd);
+  const base = { 'Agent/A.md': 'a', 'Context/T.md': 't', 'User/G.md': 'g' };
+
+  fakeKit(kit, { ...base, 'Skills/rdk/SKILL.md': 's', 'Skills/rdk-status/SKILL.md': 'st' });
+  install({ sourceDir: kit, cwd, version: '1.0.0' });
+  assert.ok(fs.existsSync(path.join(cwd, '.claude/skills/rdk-status/SKILL.md')));
+
+  fakeKit(kit, { ...base, 'Skills/rdk/SKILL.md': 's', 'Skills/rdk/commands/status.md': 'st' });
+  install({ sourceDir: kit, cwd, version: '2.0.0' });
+  for (const rel of ['.agents/skills/rdk-status', '.claude/skills/rdk-status']) {
+    assert.throws(() => fs.lstatSync(path.join(cwd, rel)), rel);
+  }
+  assert.strictEqual(read(path.join(cwd, '.claude/skills/rdk/commands/status.md')), 'st');
+
+  fs.rmSync(tmp, { recursive: true, force: true });
+});

@@ -75,6 +75,7 @@ function install({ sourceDir, cwd, version }) {
 
   // Files an earlier version installed that this version no longer ships.
   const keep = new Set(files);
+  const dropped = new Set();
   for (const rel of old.files || []) {
     if (keep.has(rel) || !OWNED.test(rel) || rel.split('/').includes('..')) continue;
     const full = path.join(cwd, rel);
@@ -82,6 +83,18 @@ function install({ sourceDir, cwd, version }) {
     backup(rel);
     fs.unlinkSync(full);
     result.removed.push(rel);
+    const m = rel.match(/^\.agents\/skills\/([^/]+)\//);
+    if (m) dropped.add(m[1]);
+  }
+
+  // A skill this version no longer ships leaves an empty folder and a dangling .claude link behind.
+  for (const name of dropped) {
+    if (skills.includes(name)) continue;
+    const link = path.join(cwd, '.claude', 'skills', name);
+    try { if (fs.lstatSync(link).isSymbolicLink()) fs.unlinkSync(link); } catch (e) { /* not linked */ }
+    for (const dir of [path.join(cwd, '.agents', 'skills', name), link]) {
+      try { fs.rmdirSync(dir); } catch (e) { /* missing, or holds files that are not the kit's */ }
+    }
   }
 
   fs.writeFileSync(stampFile, JSON.stringify({ version, checked: today(), files }, null, 2) + '\n');

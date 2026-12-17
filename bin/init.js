@@ -18,9 +18,9 @@ else {
     else console.log(`RDK updated ${r.from || 'from an earlier version'} -> ${version}: ${changes}.${saved}`);
   } else {
     console.log(r.from ? `Requirements Documentation Kit ${r.from} -> ${version}: ${changes}.${saved}` : `Requirements Documentation Kit ${version} installed in RDK/.`);
-    console.log(`Skills in .agents/skills/ (Codex, Antigravity), linked from .claude/skills/ (Claude Code): ${r.skills.join(', ')}`);
+    console.log(`Skill in .agents/skills/ (Codex, Antigravity), linked from .claude/skills/ (Claude Code): ${r.skills.join(', ')}`);
     console.log('Start with /rdk in Claude Code or Antigravity, or $rdk in Codex.');
-    console.log('Other commands: rdk-status, rdk-validate, rdk-change, rdk-delivery, rdk-view.');
+    console.log('Subcommands: /rdk status, /rdk validate, /rdk change, /rdk delivery, /rdk view.');
     console.log('Read your documents in the browser: npx requirements-documentation-kit view');
     console.log('Check IDs, references and tables of contents: npx requirements-documentation-kit check');
     console.log('The kit updates itself once a day when you run an RDK command; to update now: npx requirements-documentation-kit@latest update');

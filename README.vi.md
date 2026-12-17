@@ -28,20 +28,20 @@ npx requirements-documentation-kit
 
 Skill cũng có trên [Agensi](https://www.agensi.io/skills/requirements-documentation-kit): Agent của bạn có thể tải skill từ đó thay vì chép các file skill. Bạn vẫn cần chạy lệnh `npx` ở trên để cài bộ công cụ.
 
-Có thể cài các skill bằng [skills CLI](https://skills.sh): `npx skills add thai-nhg/Requirements-Documentation-Kit`. Chạy lệnh này ở thư mục gốc project của bạn: nó chép skill vào `.agents/skills/` (liên kết cho Claude Code) và tạo `skills-lock.json`. Lệnh chỉ cài skill, không tạo thư mục `RDK/`, nên bạn vẫn cần chạy lệnh `npx requirements-documentation-kit` ở trên.
+Có thể cài skill bằng [skills CLI](https://skills.sh): `npx skills add thai-nhg/Requirements-Documentation-Kit`. Chạy lệnh này ở thư mục gốc project của bạn: nó chép skill vào `.agents/skills/` (liên kết cho Claude Code) và tạo `skills-lock.json`. Lệnh chỉ cài skill, không tạo thư mục `RDK/`. Bạn có thể bỏ qua lệnh `npx requirements-documentation-kit` ở trên: lần đầu chạy bất kỳ lệnh RDK nào, Agent sẽ tự chạy nó và cài kit cùng skill.
 
-Sau đó dùng các lệnh sau trong Agent (Claude Code và Antigravity dùng `/rdk...`; Codex dùng `$rdk...`):
+Sau đó dùng các lệnh sau trong Agent (Claude Code và Antigravity dùng `/rdk`; Codex dùng `$rdk`). Đây là một skill duy nhất: từ đứng sau `rdk` chọn tác vụ:
 
 | Lệnh | Chức Năng |
 | :--- | :--- |
 | `/rdk` | Quét dự án, xác định trạng thái và chạy pipeline từ điểm hiện tại. |
-| `/rdk-status` | Báo cáo chỉ đọc: cấu hình, stage hiện tại, trạng thái tài liệu, câu hỏi mở, bước tiếp theo. |
-| `/rdk-validate` | Kiểm tra tài liệu mà không sửa và ghi báo cáo validation. |
-| `/rdk-change` | Thay đổi requirement đã có qua change request, kèm phân tích ảnh hưởng. |
-| `/rdk-delivery` | Tạo Product Backlog và/hoặc Release Plan (tùy chọn, bước Lập kế hoạch triển khai). |
-| `/rdk-view` | Mở tài liệu trên trang trình duyệt chạy trên máy để đọc (xem bên dưới). |
+| `/rdk status` | Báo cáo chỉ đọc: cấu hình, stage hiện tại, trạng thái tài liệu, câu hỏi mở, bước tiếp theo. |
+| `/rdk validate` | Kiểm tra tài liệu mà không sửa và ghi báo cáo validation. |
+| `/rdk change` | Thay đổi requirement đã có qua change request, kèm phân tích ảnh hưởng. |
+| `/rdk delivery` | Tạo Product Backlog và/hoặc Release Plan (tùy chọn, bước Lập kế hoạch triển khai). |
+| `/rdk view` | Mở tài liệu trên trang trình duyệt chạy trên máy để đọc (xem bên dưới). |
 
-Để đọc tài liệu trên trình duyệt thay vì đọc file Markdown thô, dùng `/rdk-view` trong Agent, hoặc chạy lệnh này trong thư mục dự án:
+Để đọc tài liệu trên trình duyệt thay vì đọc file Markdown thô, dùng `/rdk view` trong Agent, hoặc chạy lệnh này trong thư mục dự án:
 
 ```bash
 npx requirements-documentation-kit view
@@ -53,7 +53,7 @@ Lệnh mở một trang chạy trên máy bạn (không đưa lên mạng, dùng
 
 *Chính các tài liệu ShopLite đó, xem trong trình đọc.*
 
-Để kiểm tra tài liệu một cách tự động (ID trùng hoặc chưa được định nghĩa, tham chiếu tới mục đã bỏ, mục lục thiếu mục), chạy `npx requirements-documentation-kit check`. `/rdk-validate` tự chạy lệnh này trước khi rà soát.
+Để kiểm tra tài liệu một cách tự động (ID trùng hoặc chưa được định nghĩa, tham chiếu tới mục đã bỏ, mục lục thiếu mục), chạy `npx requirements-documentation-kit check`. `/rdk validate` tự chạy lệnh này trước khi rà soát.
 
 **Cập nhật.** Kit tự cập nhật: mỗi ngày một lần, lệnh RDK đầu tiên bạn chạy sẽ kiểm tra npm và cập nhật `RDK/` cùng các skill khi có bản mới. Tài liệu của bạn không bao giờ bị đụng tới; file kit nào bị thay thế đều được lưu lại trong `RDK/.backup/`. Muốn cập nhật ngay thì chạy `npx requirements-documentation-kit@latest update`.
 
